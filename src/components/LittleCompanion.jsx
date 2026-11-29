@@ -9,19 +9,15 @@ function GoldenPuppy() {
     <svg viewBox="0 0 130 100" className="golden-puppy" aria-hidden="true">
       <g className="puppy-bob">
         <path className="puppy-tail" d="M94 68Q124 48 116 32" fill="none" stroke="#dba347" strokeWidth="11" strokeLinecap="round" />
-        <g className="leg leg-b" transform="translate(57 74)">
-          <path d="M0 0v14" stroke="#cf9c3f" strokeWidth="11" strokeLinecap="round" />
-        </g>
-        <g className="leg leg-a" transform="translate(85 74)">
-          <path d="M0 0v14" stroke="#cf9c3f" strokeWidth="11" strokeLinecap="round" />
-        </g>
+        <g transform="translate(57 74)"><g className="leg leg-b">
+          <path d="M0 0v14" stroke="#cf9c3f" strokeWidth="11" strokeLinecap="round" /></g></g>
+        <g transform="translate(85 74)"><g className="leg leg-a">
+          <path d="M0 0v14" stroke="#cf9c3f" strokeWidth="11" strokeLinecap="round" /></g></g>
         <ellipse cx="78" cy="70" rx="32" ry="20" fill="#e8b85d" />
-        <g className="leg leg-a" transform="translate(63 76)">
-          <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" />
-        </g>
-        <g className="leg leg-b paw-shake" transform="translate(91 76)">
-          <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" />
-        </g>
+        <g transform="translate(63 76)"><g className="leg leg-a">
+          <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" /></g></g>
+        <g transform="translate(91 76)"><g className="leg leg-b paw-shake">
+          <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" /></g></g>
         <g className="puppy-head">
           <ellipse cx="47" cy="45" rx="28" ry="29" fill="#f2cc7b" />
           <ellipse cx="24" cy="46" rx="11" ry="24" fill="#cb913e" transform="rotate(15 24 46)" />

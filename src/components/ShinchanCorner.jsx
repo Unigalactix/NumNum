@@ -9,14 +9,12 @@ import { noteCollections } from '../loveNotes'
 function ShinchanFigure() {
   return (
     <svg viewBox="0 0 90 112" className="shinchan-figure" aria-hidden="true">
-      <g className="sc-leg sc-leg-a" transform="translate(37 84)">
+      <g transform="translate(37 84)"><g className="sc-leg sc-leg-a">
         <path d="M0 0v13" stroke="#ffcf9f" strokeWidth="10" strokeLinecap="round" />
-        <ellipse cx="1" cy="16" rx="8" ry="4.5" fill="#4666c5" />
-      </g>
-      <g className="sc-leg sc-leg-b" transform="translate(53 84)">
+        <ellipse cx="1" cy="16" rx="8" ry="4.5" fill="#4666c5" /></g></g>
+      <g transform="translate(53 84)"><g className="sc-leg sc-leg-b">
         <path d="M0 0v13" stroke="#ffcf9f" strokeWidth="10" strokeLinecap="round" />
-        <ellipse cx="1" cy="16" rx="8" ry="4.5" fill="#4666c5" />
-      </g>
+        <ellipse cx="1" cy="16" rx="8" ry="4.5" fill="#4666c5" /></g></g>
       <path d="M26 46q-9 12-6 24" fill="none" stroke="#ffcf9f" strokeWidth="9" strokeLinecap="round" />
       <path d="M64 46q9 12 6 24" fill="none" stroke="#ffcf9f" strokeWidth="9" strokeLinecap="round" />
       <rect x="24" y="40" width="42" height="31" rx="9" fill="#e2483d" />
@@ -42,10 +40,10 @@ function ShiroFigure() {
   return (
     <svg viewBox="0 0 96 66" className="shiro-figure" aria-hidden="true">
       <g className="shiro-tilt">
-        <g className="sh-leg sh-leg-a" transform="translate(42 50)"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g>
-        <g className="sh-leg sh-leg-b" transform="translate(68 50)"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g>
-        <g className="sh-leg sh-leg-b" transform="translate(50 52)"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g>
-        <g className="sh-leg sh-leg-a" transform="translate(74 52)"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g>
+        <g transform="translate(42 50)"><g className="sh-leg sh-leg-a"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g></g>
+        <g transform="translate(68 50)"><g className="sh-leg sh-leg-b"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g></g>
+        <g transform="translate(50 52)"><g className="sh-leg sh-leg-b"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g></g>
+        <g transform="translate(74 52)"><g className="sh-leg sh-leg-a"><rect x="-3.5" y="0" width="7" height="11" rx="3.5" fill="#fff" stroke="#ddd6d0" /></g></g>
         <g fill="#ffffff" stroke="#ddd6d0" strokeWidth="1.5">
           <circle cx="82" cy="28" r="8" />
           <circle cx="54" cy="38" r="17" />
