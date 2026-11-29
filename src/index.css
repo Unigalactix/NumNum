@@ -526,3 +526,46 @@ img.twemoji {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ——— Real map (Leaflet) ——— */
+.leaflet-container { font: inherit; background: #e9efe9; }
+.story-pin-wrap { background: transparent; border: none; }
+.story-pin {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 9999px;
+  background: #8f4058; color: #fff;
+  font-size: 13px; font-weight: 700; line-height: 1;
+  border: 2px solid #fffdf9;
+  box-shadow: 0 4px 14px rgb(38 24 30 / 0.35);
+  cursor: pointer;
+}
+.story-pin.is-far { background: #b3862c; }
+.leaflet-popup-content-wrapper {
+  border-radius: 14px; background: #fffdf9; color: #33262b;
+  box-shadow: 0 12px 32px rgb(38 24 30 / 0.25);
+}
+.leaflet-popup-content { margin: 14px 16px; line-height: 1.45; }
+.leaflet-popup-tip { background: #fffdf9; }
+.story-popup-area {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #8f4058;
+}
+.story-popup-name { font-family: var(--font-display); font-size: 19px; margin-top: 2px; }
+.story-popup-meta { font-size: 12px; font-weight: 600; opacity: 0.65; margin-top: 2px; }
+.story-pin-jump {
+  margin-top: 9px; padding: 6px 12px; border-radius: 9999px;
+  border: 1px solid rgb(143 64 88 / 0.45); color: #8f4058;
+  font-size: 12px; font-weight: 700; background: transparent; cursor: pointer;
+}
+.story-pin-jump:hover { background: rgb(143 64 88 / 0.08); }
+.leaflet-control-attribution {
+  font-size: 9px !important; background: rgb(255 253 249 / 0.75) !important; color: #6d5a61 !important;
+}
+.leaflet-control-attribution a { color: #6d5a61 !important; }
+html[data-theme="dark"] .leaflet-popup-content-wrapper { background: #2c2229; color: #f3e9ec; }
+html[data-theme="dark"] .leaflet-popup-tip { background: #2c2229; }
+html[data-theme="dark"] .story-popup-area { color: #d99db2; }
+html[data-theme="dark"] .story-pin-jump { border-color: rgb(217 157 178 / 0.5); color: #d99db2; }
+html[data-theme="dark"] .leaflet-tile-pane { filter: brightness(0.88) saturate(0.82); }
+html[data-theme="dark"] .leaflet-control-attribution { background: rgb(30 22 27 / 0.75) !important; color: #a08b93 !important; }
+html[data-theme="dark"] .leaflet-control-attribution a { color: #a08b93 !important; }

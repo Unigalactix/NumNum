@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Box,
@@ -24,7 +24,7 @@ import {
 import { content, stickerPages } from '../content'
 import { loveNoteForSlot } from '../loveNotes'
 import OnThisDay from './OnThisDay'
-import StoryMap from './StoryMap'
+const RealMap = lazy(() => import('./RealMap'))
 import { DAILY_GAME_COUNT, useStore } from '../store'
 import { useSound } from '../hooks/useSound'
 import { gentle, tap } from '../lib/motion'
@@ -378,11 +378,19 @@ export default function Hub({
         </div>
       </section>
 
-      <StoryMap
-        places={content.places || []}
-        moments={content.history || []}
-        onJump={onJumpToMoment}
-      />
+      <Suspense
+        fallback={
+          <div className="surface mt-14 grid h-[440px] place-items-center rounded-xl sm:h-[520px]" aria-hidden="true">
+            <p className="editorial-label">Unfolding the map…</p>
+          </div>
+        }
+      >
+        <RealMap
+          places={content.places || []}
+          moments={content.history || []}
+          onJump={onJumpToMoment}
+        />
+      </Suspense>
 
       <AnimatePresence>
         {lockHint && (
