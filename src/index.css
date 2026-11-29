@@ -569,3 +569,53 @@ html[data-theme="dark"] .story-pin-jump { border-color: rgb(217 157 178 / 0.5); 
 html[data-theme="dark"] .leaflet-tile-pane { filter: brightness(0.88) saturate(0.82); }
 html[data-theme="dark"] .leaflet-control-attribution { background: rgb(30 22 27 / 0.75) !important; color: #a08b93 !important; }
 html[data-theme="dark"] .leaflet-control-attribution a { color: #a08b93 !important; }
+
+/* ——— Race games die (Ludo / Snakes) ——— */
+.race-die {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  width: 46px; height: 46px; padding: 8px; flex: none;
+  border: 1px solid var(--color-line); border-radius: 9px;
+  background: rgb(var(--surface-rgb)); box-shadow: 0 2px 0 var(--color-line);
+}
+.race-die i { border-radius: 50%; background: var(--color-ink); }
+
+/* ——— Shin-chan & Shiro corner ——— */
+.shinchan-home { position: relative; width: 196px; height: 140px; }
+.nohara-house { width: 196px; height: 140px; display: block; }
+.home-shin { position: absolute; left: 30px; bottom: 0; width: 56px; z-index: 2; }
+.home-shin .shinchan-figure { width: 56px; height: 70px; display: block; }
+.home-shiro { position: absolute; left: 118px; bottom: 0; width: 56px; z-index: 2; }
+.home-shiro .shiro-figure { width: 56px; height: 39px; display: block; }
+.sc-roamer { position: fixed; left: 0; top: 0; width: 76px; z-index: 35; pointer-events: none; }
+.sc-roamer .shinchan-figure { width: 76px; height: 95px; display: block; }
+.shiro-roamer { position: fixed; left: 0; top: 0; width: 64px; z-index: 35; pointer-events: none; }
+.shiro-roamer .shiro-figure { width: 64px; height: 44px; display: block; }
+.sc-leg, .sh-leg { transform-box: fill-box; transform-origin: 50% 0%; }
+.is-walking .sc-leg-a, .is-walking .sh-leg-a { animation: leg-step 0.3s ease-in-out infinite alternate; }
+.is-walking .sc-leg-b, .is-walking .sh-leg-b { animation: leg-step 0.3s ease-in-out -0.3s infinite alternate; }
+.is-walking .shinchan-figure, .is-walking .shiro-figure { animation: puppy-bob 0.15s ease-in-out infinite alternate; }
+.shiro-tilt { transform-box: fill-box; transform-origin: 50% 90%; }
+.is-digging .shiro-tilt { animation: shiro-dig 0.16s ease-in-out infinite alternate; }
+@keyframes shiro-dig { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(6deg) translateY(2px); } }
+.pose-dance .shinchan-figure { animation: sc-dance 0.34s ease-in-out infinite alternate; }
+@keyframes sc-dance { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-4px); } }
+.pose-bob .shiro-figure { animation: puppy-bob 0.28s ease-in-out infinite alternate; }
+.pose-nap .shinchan-figure, .pose-nap .shiro-figure { animation: nap-breathe 2.6s ease-in-out infinite; }
+.sc-treasure, .carry-treasure {
+  position: fixed; left: 0; top: 0; width: 20px; height: 20px; z-index: 34; pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgb(38 24 30 / 0.3));
+}
+.carry-treasure { position: absolute; left: -4px; top: 8px; width: 16px; height: 16px; }
+.sc-treasure.kind-star, .carry-treasure.kind-star { background: #e9b949; clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%); }
+.sc-treasure.kind-chocobi, .carry-treasure.kind-chocobi { background: #7a4a2b; clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%); }
+.sc-treasure.kind-candy, .carry-treasure.kind-candy { border-radius: 50%; background: radial-gradient(circle at 35% 32%, #ffffff 0 26%, #f7c8d8 60%, #eda4c0 100%); }
+.sc-chocobi {
+  position: absolute; left: 22px; top: 30px; width: 15px; height: 15px; z-index: 3;
+  background: #7a4a2b; clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%);
+  animation: puppy-bob 0.3s ease-in-out infinite alternate;
+}
+.sc-candy {
+  position: absolute; left: -6px; top: 12px; width: 17px; height: 17px; z-index: 3; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0 26%, #f7c8d8 60%, #eda4c0 100%);
+  box-shadow: 0 2px 5px rgb(38 24 30 / 0.25);
+}

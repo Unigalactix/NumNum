@@ -29,7 +29,7 @@ export default function CoupleGameSetup({ description, onStart, minPlayers = 2, 
 
       <div className="mt-7 grid gap-3 sm:grid-cols-2">
         {['Rajesh', 'Neha'].map((name, index) => (
-          <div key={name} className="flex items-center gap-3 rounded-lg border border-[#e4dde0] bg-white/75 p-4 text-left">
+          <div key={name} className="surface flex items-center gap-3 rounded-lg p-4 text-left">
             <PlayerAvatar player={{ id: name.toLowerCase(), name, color: PLAYER_COLORS[index] }} decorative />
             <span>
               <span className="block text-sm font-bold text-ink">{name}</span>
@@ -43,7 +43,7 @@ export default function CoupleGameSetup({ description, onStart, minPlayers = 2, 
         <legend className="editorial-label px-2">Optional players</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {seats.map((type, index) => (
-            <label key={index} className="flex cursor-pointer items-center justify-between rounded-lg border border-[#e4dde0] bg-white/75 p-4">
+            <label key={index} className="surface flex cursor-pointer items-center justify-between rounded-lg p-4">
               <span className="flex items-center gap-3">
                 <Bot size={19} style={{ color: PLAYER_COLORS[index + 2] }} aria-hidden="true" />
                 <span className="text-sm font-bold text-ink">Seat {index + 3}</span>

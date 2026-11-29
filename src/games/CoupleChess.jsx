@@ -36,6 +36,19 @@ export default function CoupleChess() {
   const [dialog, setDialog] = useState(null)
   const [flipped, setFlipped] = useState(false)
   const game = restoreChess(match.moves)
+  // Captured pieces + material, derived from what's missing on the board.
+  const START_COUNT = { p: 8, n: 2, b: 2, r: 2, q: 1 }
+  const PIECE_VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9 }
+  const present = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } }
+  game.board().flat().forEach((square) => { if (square && square.type !== 'k') present[square.color][square.type] += 1 })
+  const capturedBy = {
+    w: Object.keys(START_COUNT).flatMap((type) => Array.from({ length: START_COUNT[type] - present.b[type] }, () => type)),
+    b: Object.keys(START_COUNT).flatMap((type) => Array.from({ length: START_COUNT[type] - present.w[type] }, () => type)),
+  }
+  const material = {
+    w: capturedBy.w.reduce((sum, type) => sum + PIECE_VALUE[type], 0),
+    b: capturedBy.b.reduce((sum, type) => sum + PIECE_VALUE[type], 0),
+  }
   const previous = game.history({ verbose: true }).at(-1)
   const lastMove = previous ? [previous.from, previous.to] : null
   const legalTargets = selected ? game.moves({ square: selected, verbose: true }).map((move) => move.to) : []
@@ -96,12 +109,46 @@ export default function CoupleChess() {
           <p className="editorial-label">Couple match</p>
           <p className="mt-1 font-display text-2xl text-ink" role="status">{match.result || statusFor(game)}</p>
         </div>
-        <button onClick={() => setDialog('restart')} className="icon-button" aria-label="Restart chess match" title="Restart match">
-          <RotateCcw size={18} aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button className="icon-button" title="Flip board" aria-label="Flip board" onClick={() => setFlipped(!flipped)}>
+            <RefreshCw size={18} aria-hidden="true" />
+          </button>
+          <button onClick={() => setDialog('restart')} className="icon-button" aria-label="Restart chess match" title="Restart match">
+            <RotateCcw size={18} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      <div className="mx-auto mt-6 aspect-square w-full max-w-2xl overflow-hidden rounded-lg border-4 border-[#6f4b43] bg-[#6f4b43] shadow-soft">
+      <div className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-2" aria-label="Players">
+        {[
+          { id: 'rajesh', name: 'Rajesh', color: '#8f4058', side: 'w', sideLabel: 'White' },
+          { id: 'neha', name: 'Neha', color: '#71867a', side: 'b', sideLabel: 'Black' },
+        ].map((seat) => {
+          const active = !finished && game.turn() === seat.side
+          const lead = material[seat.side] - material[seat.side === 'w' ? 'b' : 'w']
+          return (
+            <div key={seat.id} className="surface flex items-center gap-3 rounded-xl p-3 text-left" style={active ? { boxShadow: `inset 0 0 0 2px ${seat.color}` } : undefined} aria-current={active || undefined}>
+              <PlayerAvatar player={seat} size={38} decorative />
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-ink">
+                  {seat.name} · {seat.sideLabel}
+                  {active && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider" style={{ color: seat.color }}>To move</span>}
+                  {lead > 0 && <span className="ml-2 text-[11px] font-bold uppercase tracking-wider text-muted">+{lead}</span>}
+                </p>
+                <p className="min-h-5 truncate text-base leading-tight" aria-label={capturedBy[seat.side].length ? `${seat.name} has captured: ${capturedBy[seat.side].join(', ')}` : `${seat.name} has captured nothing yet`}>
+                  {capturedBy[seat.side].length
+                    ? capturedBy[seat.side].map((type, index) => (
+                      <span key={index} style={{ color: seat.side === 'w' ? '#272126' : '#fffefa', WebkitTextStroke: '0.6px #272126' }}>{PIECES[`${seat.side === 'w' ? 'b' : 'w'}${type}`]}</span>
+                    ))
+                    : <span className="text-xs text-muted">No captures yet</span>}
+                </p>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="mx-auto mt-5 aspect-square w-full max-w-3xl overflow-hidden rounded-lg border-4 border-[#6f4b43] bg-[#6f4b43] shadow-soft">
         <div className="grid h-full grid-cols-8 grid-rows-8">
           {Array.from({ length: 64 }, (_, index) => {
             const rank = flipped ? 1 + Math.floor(index / 8) : 8 - Math.floor(index / 8)
@@ -132,13 +179,8 @@ export default function CoupleChess() {
         </div>
       </div>
 
-      <div className="mt-5 flex justify-center gap-6 text-sm font-bold">
-        <span className="flex items-center gap-2 text-ink"><PlayerAvatar player={{ id: 'rajesh', name: 'Rajesh', color: '#8f4058' }} decorative />Rajesh · White</span>
-        <span className="flex items-center gap-2 text-ink"><PlayerAvatar player={{ id: 'neha', name: 'Neha', color: '#71867a' }} decorative />Neha · Black</span>
-      </div>
-      <p className="mt-3 text-xs text-muted">Select a piece, then choose one of its marked legal squares.</p>
+      <p className="mt-4 text-xs text-muted">Select a piece, then choose one of its marked legal squares.</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <button className="icon-button" title="Flip board" aria-label="Flip board" onClick={() => setFlipped(!flipped)}><RefreshCw size={18} /></button>
         <button className="btn-ghost" disabled={finished} onClick={() => setDialog('resign')}><Flag size={17} />Resign</button>
         <button className="btn-ghost" disabled={finished || match.moves.length < 2} onClick={() => setDialog('draw')}><Handshake size={17} />Offer draw</button>
         {!finished && (game.isThreefoldRepetition() || game.isDrawByFiftyMoves()) && <button className="btn" onClick={() => setMatch({ ...match, result: 'Draw claimed' }, match)}>Claim draw</button>}

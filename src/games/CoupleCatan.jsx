@@ -145,9 +145,12 @@ export default function CoupleCatan() {
         </div></div>
         <Island match={match} action={boardAction} send={send} zoom={zoom} enabled={canAct} />
         <div className="catan-turnbar" aria-live="polite"><span>{match.log[0]}</span>
-          {match.winner === null && ['roll','build'].includes(match.phase) && <button className="btn" disabled={!canAct} onClick={() => send({ type: match.phase === 'roll' ? 'roll' : 'end' })}>
-            {match.phase === 'roll' ? <Dice5 size={18} /> : <ArrowRight size={18} />}{match.phase === 'roll' ? 'Roll dice' : 'End turn'}
-          </button>}
+          <div className="flex items-center gap-2">
+            <Die value={match.dice?.[0]} /><Die value={match.dice?.[1]} />
+            {match.winner === null && ['roll','build'].includes(match.phase) && <button className="btn" disabled={!canAct} onClick={() => send({ type: match.phase === 'roll' ? 'roll' : 'end' })}>
+              {match.phase === 'roll' ? <Dice5 size={18} /> : <ArrowRight size={18} />}{match.phase === 'roll' ? 'Roll dice' : 'End turn'}
+            </button>}
+          </div>
         </div>
       </div>
       <aside className="catan-sidebar" aria-label="Players and turn log">
