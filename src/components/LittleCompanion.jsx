@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bath, Bone, ChevronDown, Dog, Drumstick, Footprints, Heart, Moon, Play, Tv, Volume2 } from 'lucide-react'
+import { Bath, Bone, ChevronDown, Dog, Drumstick, Footprints, Heart, Moon, Play, Volume2 } from 'lucide-react'
 import { noteCollections } from '../loveNotes'
 import { playGoldieBark } from '../lib/goldieSound'
+import ShinchanCorner from './ShinchanCorner'
 
 function GoldenPuppy() {
   return (
@@ -268,25 +269,7 @@ export default function LittleCompanion({ kind, animate }) {
       : notes[messageIndex].body)
 
   if (!isGoldie) {
-    return (
-      <aside className={`little-companion ${expanded ? 'is-open' : ''}`} aria-label="Cartoon corner">
-        <button type="button" className="companion-toggle" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-controls="companion-play">
-          <Tv size={20} aria-hidden="true" />
-          <span>Cartoon break</span>
-          {expanded && <ChevronDown size={16} aria-hidden="true" />}
-        </button>
-        {expanded && (
-          <div id="companion-play" className="companion-play">
-            <div className="cartoon-corner-icon"><Tv size={40} aria-hidden="true" /></div>
-            <p className="companion-message" role="status" aria-live="polite">{message}</p>
-            <button type="button" className="btn-ghost w-full" onClick={() => { setActivityLine(''); setMessageIndex((index) => (index + 1) % notes.length) }}>
-              <Play size={15} aria-hidden="true" />
-              A little nonsense
-            </button>
-          </div>
-        )}
-      </aside>
-    )
+    return <ShinchanCorner animate={animate} />
   }
 
   const pose = roam ? '' : activity ? ` pose-${activity}` : ''

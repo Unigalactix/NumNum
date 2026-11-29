@@ -73,6 +73,28 @@ function LudoBoard({ match, send, disabled, reduce }) {
   </svg>
 }
 
+const DIE_PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
+
+// A real die face with pips (like Catan's), shown beside the Roll button so
+// the result is seen where the action happens — not across the screen.
+function DieFace({ value, rollKey, reduce }) {
+  return (
+    <motion.span
+      key={rollKey}
+      initial={false}
+      animate={reduce || !value ? {} : { rotate: [0, -14, 11, -5, 0], scale: [1, 1.15, 1.05, 1, 1] }}
+      transition={{ duration: 0.45 }}
+      className="race-die"
+      role="img"
+      aria-label={value ? `Die showing ${value}` : 'Die not rolled yet'}
+    >
+      {Array.from({ length: 9 }, (_, index) => (
+        <i key={index} style={{ opacity: DIE_PIPS[value || 0].includes(index) ? 1 : 0 }} />
+      ))}
+    </motion.span>
+  )
+}
+
 export default function RaceGame({ game }) {
   const [match,setMatch,storageError]=useLocalMatch(game,null,2,value=>isRaceMatch(value,game))
   const [restart,setRestart]=useState(false)
@@ -91,14 +113,31 @@ export default function RaceGame({ game }) {
   },[match,busy,restart])
   if(!match)return <CoupleGameSetup error={storageError} onStart={players=>setMatch(newRace(players,game))} />
   const player=match.players[match.current]
+  const dieValue=match.die||match.lastRoll||0
+  const ludoPending=game==='ludo'&&!!match.die&&match.winner===null
   return <div>
     {storageError&&<p role="alert" className="mb-4 text-sm text-wine">{storageError}</p>}
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="editorial-label">{game==='ludo'?'Classic rules':'Exact finish'}</p><h2 className="font-display text-2xl text-ink">{match.winner!==null?`${match.players[match.winner].name} wins!`:`${player.name}'s turn`}</h2></div><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-lg border text-2xl" aria-label={`Die ${match.lastRoll||match.die||'not rolled'}`}>{match.lastRoll||match.die||'-'}</span><button className="icon-button" title="New match" aria-label="New match" onClick={()=>setRestart(true)}><RotateCcw size={18} /></button></div></div>
-    <div className="mb-3 flex justify-end gap-2"><button className="icon-button" aria-label="Zoom out" title="Zoom out" disabled={zoom===1} onClick={()=>setZoom(Math.max(1,zoom-.5))}><ZoomOut size={18}/></button><button className="icon-button" aria-label="Zoom in" title="Zoom in" disabled={zoom===3} onClick={()=>setZoom(Math.min(3,zoom+.5))}><ZoomIn size={18}/></button></div>
-    <div className="mx-auto max-h-[75vh] max-w-2xl overflow-auto rounded-lg border" tabIndex={0} aria-label="Scrollable game board"><div style={{width:`${zoom*100}%`}}>{game==='ludo'?<LudoBoard match={match} send={send} disabled={busy||player.isBot||restart} reduce={reduce}/>:<SnakesBoard match={match} reduce={reduce}/>}</div></div>
-    <div className="mt-4 flex flex-wrap justify-center gap-4">{match.players.map((seat,index)=><span className="flex items-center gap-2 text-sm font-semibold text-ink" key={seat.id}><PlayerAvatar player={seat} size={32} decorative />{seat.name}: {game==='ludo'?`${match.pieces[index].filter(value=>value===FINISH).length}/4 home`:match.positions[index]}</span>)}</div>
-    <p role="status" className="my-4 min-h-6 text-center text-sm text-muted">{match.log}</p>
-    <div className="flex justify-center"><button className="btn" disabled={busy||player.isBot||match.winner!==null||(game==='ludo'&&!!match.die)} onClick={()=>send({type:'roll'})}><Dice5 size={18}/>Roll die</button></div>
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="editorial-label">{game==='ludo'?'Classic rules':'Exact finish'}</p><h2 className="font-display text-2xl text-ink">{match.winner!==null?`${match.players[match.winner].name} wins!`:`${player.name}'s turn`}</h2></div><div className="flex items-center gap-2"><button className="icon-button" aria-label="Zoom out" title="Zoom out" disabled={zoom===1} onClick={()=>setZoom(Math.max(1,zoom-.5))}><ZoomOut size={18}/></button><button className="icon-button" aria-label="Zoom in" title="Zoom in" disabled={zoom===3} onClick={()=>setZoom(Math.min(3,zoom+.5))}><ZoomIn size={18}/></button><button className="icon-button" title="New match" aria-label="New match" onClick={()=>setRestart(true)}><RotateCcw size={18} /></button></div></div>
+    <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Players">
+      {match.players.map((seat,index)=>{
+        const active=match.winner===null&&index===match.current
+        const won=match.winner===index
+        return <div key={seat.id} className="surface flex items-center gap-3 rounded-xl p-3" style={active||won?{boxShadow:`inset 0 0 0 2px ${seat.color}`}:undefined} aria-current={active||undefined}>
+          <PlayerAvatar player={seat} size={38} decorative />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-ink">{seat.name}{seat.isBot?' · Bot':''}</p>
+            <p className="text-xs text-muted">{game==='ludo'?`${match.pieces[index].filter(value=>value===FINISH).length} of 4 home`:`Square ${match.positions[index]||'start'}`}</p>
+            {(active||won)&&<p className="text-[11px] font-bold uppercase tracking-wider" style={{color:seat.color}}>{won?'Winner':'Rolling now'}</p>}
+          </div>
+        </div>
+      })}
+    </div>
+    <div className="mx-auto max-h-[75vh] max-w-3xl overflow-auto rounded-lg border" tabIndex={0} aria-label="Scrollable game board"><div style={{width:`${zoom*100}%`}}>{game==='ludo'?<LudoBoard match={match} send={send} disabled={busy||player.isBot||restart} reduce={reduce}/>:<SnakesBoard match={match} reduce={reduce}/>}</div></div>
+    <div className="surface mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-xl px-5 py-4">
+      <DieFace value={dieValue} rollKey={`${match.current}-${match.log}`} reduce={reduce} />
+      <p role="status" className="min-h-6 min-w-40 flex-1 text-center text-sm text-muted sm:text-left">{ludoPending?`${player.name} rolled ${match.die} — tap a glowing token to move it.` : match.log}</p>
+      <button className="btn" disabled={busy||player.isBot||match.winner!==null||(game==='ludo'&&!!match.die)} onClick={()=>send({type:'roll'})}><Dice5 size={18}/>Roll die</button>
+    </div>
     <Modal open={restart} onClose={()=>setRestart(false)}><h2 className="font-display text-2xl">Start a new match?</h2><div className="mt-5 flex gap-3"><button className="btn-ghost" onClick={()=>setRestart(false)}>Keep playing</button><button className="btn" onClick={()=>{setMatch(null);setBusy(false);setRestart(false);setZoom(1)}}>New match</button></div></Modal>
   </div>
 }

@@ -52,7 +52,7 @@ export default function WorldSettings({ settings, theme, updateSettings, error }
             <label className="mt-5 block text-sm font-semibold" htmlFor="world-companion">A little company</label>
             <select id="world-companion" className="world-select mt-2" value={settings.companion} onChange={(event) => updateSettings({ companion: event.target.value })}>
               <option value="goldie">Goldie, our golden puppy</option>
-              <option value="cartoon">Cartoon corner</option>
+              <option value="cartoon">Shin-chan &amp; Shiro</option>
               <option value="none">Quiet time, just us</option>
             </select>
             <label className="mt-5 flex items-center gap-3 text-sm">
