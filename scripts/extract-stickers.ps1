@@ -314,7 +314,9 @@ $sheets = @(
   @{ Source = 'sheet7.png';  Prefix = 'sheet7';  Rows = @(3, 3, 2) },
   @{ Source = 'sheet8.png';  Prefix = 'sheet8';  Rows = @(2, 2, 2) },
   @{ Source = 'sheet9.png';  Prefix = 'sheet9';  Rows = @(3, 3, 2) },
-  @{ Source = 'sheet10.png'; Prefix = 'sheet10'; Rows = @(3, 3, 2) }
+  @{ Source = 'sheet10.png'; Prefix = 'sheet10'; Rows = @(3, 3, 2) },
+  @{ Source = 'sheet11.png'; Prefix = 'sheet11'; Rows = @(3, 3, 3, 2, 2) },
+  @{ Source = 'sheet12.png'; Prefix = 'sheet12'; Rows = @(4, 4, 4) }
 )
 
 Remove-Item $IndividualDirectory -Recurse -Force -ErrorAction SilentlyContinue
@@ -338,8 +340,8 @@ for ($sheetIndex = 0; $sheetIndex -lt $sheets.Count; $sheetIndex++) {
   Write-Output "$($sheet.Source): $count stickers"
 }
 
-if ($total -ne 79) {
-  throw "Expected 79 stickers, generated $total."
+if ($total -ne 104) {
+  throw "Expected 104 stickers, generated $total."
 }
 
 Write-Output "Generated $total individual stickers and notification cards."

@@ -15,6 +15,8 @@ const STICKER_PAGE_DEFINITIONS = [
   { key: 'sheet8', source: 'assets/stickers/sheet8.png', count: 6, title: 'Boba Thefts & Teasing', caption: 'mine now! 🧋' },
   { key: 'sheet9', source: 'assets/stickers/sheet9.png', count: 8, title: 'Our LA Adventure', caption: 'city of angels 🌴' },
   { key: 'sheet10', source: 'assets/stickers/sheet10.png', count: 8, title: 'Our Seattle Trip', caption: 'rainy-day us ☔' },
+  { key: 'sheet11', source: 'assets/stickers/sheet11.png', count: 13, title: 'Kimono Moods', caption: 'every mood of you 🎀' },
+  { key: 'sheet12', source: 'assets/stickers/sheet12.png', count: 12, title: 'Japan Postcard Days', caption: 'your Japan adventure 🇯🇵' },
 ]
 
 const PHOTO_STICKER_PAGES = [
@@ -521,6 +523,27 @@ export const content = {
       emoji: '✈️',
       title: 'The day you flew to Japan',
       detail: 'You flew out of Sea-Tac to Tokyo — ANA flight 117, a Boeing 787-9, wheels up at 3:40 PM from gate S8, landing at Haneda on November 25th at 7:15 PM. Counting the days till you’re back, papa. 🇯🇵',
+    },
+    {
+      date: 'November 25th, 2026',
+      emoji: '🇯🇵',
+      title: 'Your Japan trip',
+      detail: 'Nov 25th to 30th — you in Japan, papa. A pink kimono under the Tokyo Skytree, the thousand torii gates of Fushimi Inari, Kiyomizu-dera in Kyoto, mochi in Nara and dango everywhere. You lived the postcard. ❤️',
+      images: [
+        { image: 'assets/japan-kimono-skytree-walk.jpg', imageAlt: 'You in a pink kimono walking a Tokyo street with the Skytree behind you' },
+        { image: 'assets/japan-kimono-skytree-pose.jpg', imageAlt: 'You in your pink kimono holding your bag, Tokyo Skytree in the distance' },
+        { image: 'assets/japan-kimono-skytree-front.jpg', imageAlt: 'You smiling in your pink kimono on a Tokyo street' },
+        { image: 'assets/japan-fushimi-inari.jpg', imageAlt: 'You inside the thousand torii gates of Fushimi Inari' },
+        { image: 'assets/japan-kiyomizu-selfie.jpg', imageAlt: 'Your selfie at Kiyomizu-dera in Kyoto' },
+        { image: 'assets/japan-kiyomizu-pagoda.jpg', imageAlt: 'The Kiyomizu-dera pagoda framed by autumn maples' },
+        { image: 'assets/japan-mochi-makers.jpg', imageAlt: 'You waving with the mochi makers in Nara' },
+        { image: 'assets/japan-hanami-dango.jpg', imageAlt: 'A hanami dango skewer — pink, white and green mochi' },
+        { image: 'assets/japan-flower-ice-cream.jpg', imageAlt: 'A flower bouquet ice cream cone' },
+        { image: 'assets/japan-hotel-mirror-red-jacket.jpg', imageAlt: 'Mirror selfie at your Tokyo hotel in your red jacket' },
+        { image: 'assets/japan-hotel-mirror-plaid-skirt.jpg', imageAlt: 'Mirror selfie in your plaid skirt at the hotel' },
+        { image: 'assets/japan-calligraphy-scroll.jpg', imageAlt: 'A calligraphy scroll with cherry blossoms and Mt Fuji' },
+        { image: 'assets/japan-kyoto-goshuin-art.jpg', imageAlt: 'Kyoto temple art with your name written in Japanese' },
+      ],
     },
   ],
 

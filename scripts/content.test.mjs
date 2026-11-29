@@ -33,7 +33,7 @@ test('every source photo has an individual sticker and notification card', () =>
     assert.ok(photoStickers.some((sticker) => sticker.id === `photo-${name}`))
   }
   assert.equal(new Set(stickerCollection.map((sticker) => sticker.id)).size, stickerCollection.length)
-  assert.equal(stickerPages.filter((page) => page.key.startsWith('sheet')).length, 10)
+  assert.equal(stickerPages.filter((page) => page.key.startsWith('sheet')).length, 12)
   for (const sticker of stickerCollection) {
     assert.ok(assetExists(sticker.file), `Missing sticker: ${sticker.file}`)
     assert.ok(assetExists(sticker.notificationFile), `Missing notification card: ${sticker.notificationFile}`)
