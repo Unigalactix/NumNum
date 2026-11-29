@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bath, Bone, ChevronDown, Dog, Drumstick, Footprints, Heart, Moon, Play, Volume2 } from 'lucide-react'
+import { Bath, Bone, ChevronDown, Crosshair, Dog, Drumstick, EyeOff, Footprints, Handshake, Heart, Moon, Play, RotateCw, Volume2 } from 'lucide-react'
 import { noteCollections } from '../loveNotes'
 import { playGoldieBark } from '../lib/goldieSound'
 import ShinchanCorner from './ShinchanCorner'
@@ -19,7 +19,7 @@ function GoldenPuppy() {
         <g className="leg leg-a" transform="translate(63 76)">
           <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" />
         </g>
-        <g className="leg leg-b" transform="translate(91 76)">
+        <g className="leg leg-b paw-shake" transform="translate(91 76)">
           <path d="M0 0v14" stroke="#dba347" strokeWidth="12" strokeLinecap="round" />
         </g>
         <g className="puppy-head">
@@ -68,6 +68,26 @@ const ACTIVITY_LINES = {
   nap: 'Shhh… Goldie is dreaming of mango mochi. 💤',
   walk: 'Walkies! Goldie will walk slowly after your pointer. 🦮',
   walkStop: 'Walk over. Goldie is back home, happily tired. 🐾',
+  sit: 'Sitting pretty! Goldie is very proud of this one. 🐕',
+  shake: 'Paw up! A pleasure doing business with you. 🤝🐾',
+  spin: 'And… spin! The crowd goes wild. 🌀',
+  pet: 'Goldie leans right into your hand. That is the spot. 💗',
+  petSpin: 'Five pets! Goldie did a full happy spin. 🌀💗',
+  hide: 'Goldie is hiding in her house… tap the house to call her out! (Her tail is giving her away.) 🙈',
+  found: 'Found her! Out she pops — that wagging tail betrayed her. 🐶',
+  aim: 'Aim mode: tap anywhere on the page and Goldie will fetch the ball from right there. 🎯',
+  jarFull: 'The treat jar is FULL! Goldie shares her treats and this note: you are her favorite person in the whole world. 💗',
+}
+
+const JAR_SIZE = 6
+const todayKey = () => new Date().toLocaleDateString('en-CA')
+
+function loadTreats() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem('goldie-treats') || 'null')
+    if (saved && saved.date === todayKey()) return saved.count || 0
+  } catch { /* private mode etc. — start fresh */ }
+  return 0
 }
 
 const PUP_W = 110
@@ -82,9 +102,19 @@ export default function LittleCompanion({ kind, animate }) {
   const [barking, setBarking] = useState(false)
   const [soundError, setSoundError] = useState('')
   const [roam, setRoam] = useState(null)
+  const [petHearts, setPetHearts] = useState([])
+  const [petted, setPetted] = useState(false)
+  const [aimMode, setAimMode] = useState(false)
+  const [treats, setTreats] = useState(loadTreats)
+  const [prints, setPrints] = useState([])
+  const [hidden, setHidden] = useState(false)
   const activityTimer = useRef()
   const roamRef = useRef(null)
   const pointerRef = useRef({ x: -200, y: -200 })
+  const petCountRef = useRef(0)
+  const petTimer = useRef()
+  const lastPrintRef = useRef(null)
+  const printIdRef = useRef(0)
   const moving = animate && !reduceMotion
   const isGoldie = kind === 'goldie'
   const notes = noteCollections[isGoldie ? 'goldie' : 'cartoon']
@@ -154,13 +184,25 @@ export default function LittleCompanion({ kind, animate }) {
         r.x += (dx / dist) * stepLen
         r.y += (dy / dist) * stepLen
         if (Math.abs(dx) > 4) r.flip = dx < 0
+        // A soft trail of paw prints behind her as she walks.
+        const px = r.x + PUP_W / 2
+        const py = r.y + PUP_H - 2
+        if (!lastPrintRef.current || Math.hypot(px - lastPrintRef.current.x, py - lastPrintRef.current.y) > 46) {
+          lastPrintRef.current = { x: px, y: py }
+          printIdRef.current += 1
+          const print = { id: printIdRef.current, x: px, y: py, rot: printIdRef.current % 2 ? 16 : -16 }
+          setPrints((current) => [...current.slice(-13), print])
+          setTimeout(() => setPrints((current) => current.filter((item) => item.id !== print.id)), 2900)
+        }
       } else if (r.phase === 'out') {
         r.phase = 'pickup'
         r.dip = true
         r.pauseUntil = now + 750
       } else if (r.phase === 'back' || r.phase === 'return') {
+        const fetched = r.mode === 'fetch'
         roamRef.current = null
         setRoam(null)
+        if (fetched) awardTreat()
         return
       }
       setRoam({ x: r.x, y: r.y, flip: r.flip, moving: isMoving, carrying: r.carrying, dip: r.dip && r.phase === 'pickup', item: r.item, phase: r.phase })
@@ -188,9 +230,19 @@ export default function LittleCompanion({ kind, animate }) {
     }
   }, [moving])
 
-  const startFetch = (prop) => {
+  const awardTreat = () => {
+    setTreats((count) => {
+      const next = Math.min(JAR_SIZE, count + 1)
+      try { window.localStorage.setItem('goldie-treats', JSON.stringify({ date: todayKey(), count: next })) } catch { /* ignore */ }
+      if (next >= JAR_SIZE && count < JAR_SIZE) setActivityLine(ACTIVITY_LINES.jarFull)
+      return next
+    })
+  }
+
+  const startFetch = (prop, point) => {
     if (roamRef.current) return
     setActivity(null)
+    setHidden(false)
     if (prop === 'ball') {
       setMessageIndex((index) => (index + 1) % notes.length)
       setActivityLine('')
@@ -199,29 +251,92 @@ export default function LittleCompanion({ kind, animate }) {
     }
     if (!isGoldie || !moving) return
     const home = homePos()
-    const groundY = window.innerHeight - 96
-    const itemX = 40 + Math.random() * Math.max(60, window.innerWidth - 460)
+    const itemX = point
+      ? Math.max(12, Math.min(window.innerWidth - 70, point.x - 8))
+      : 40 + Math.random() * Math.max(60, window.innerWidth - 460)
+    const itemY = point
+      ? Math.max(70, Math.min(window.innerHeight - 34, point.y - 8))
+      : window.innerHeight - 96
     roamRef.current = {
       mode: 'fetch', phase: 'out',
-      x: home.x, y: home.y, flip: true,
-      target: { x: itemX + 16, y: groundY - PUP_H + 22 },
-      item: { kind: prop, x: itemX, y: groundY, carried: false },
+      x: home.x, y: home.y, flip: itemX < home.x,
+      target: { x: itemX - 26, y: itemY - PUP_H + 26 },
+      item: { kind: prop, x: itemX, y: itemY, carried: false },
       carrying: false, dip: false, pauseUntil: 0,
     }
-    setRoam({ x: home.x, y: home.y, flip: true, moving: true, carrying: false, dip: false, item: roamRef.current.item, phase: 'out' })
+    setRoam({ x: home.x, y: home.y, flip: itemX < home.x, moving: true, carrying: false, dip: false, item: roamRef.current.item, phase: 'out' })
   }
 
-  const startHomeActivity = (name) => {
+  const startHomeActivity = (name, ms = 4200) => {
     if (roamRef.current?.mode === 'follow') {
       const r = roamRef.current
       r.phase = 'return'
       r.target = homePos()
     }
+    setHidden(false)
     setActivityLine(ACTIVITY_LINES[name])
     setActivity(name)
     clearTimeout(activityTimer.current)
-    activityTimer.current = setTimeout(() => setActivity(null), 4200)
+    activityTimer.current = setTimeout(() => setActivity(null), ms)
   }
+
+  const burstHearts = () => {
+    const stamp = `${Date.now()}-${Math.random()}`
+    const hearts = [0, 1, 2].map((i) => ({ id: `${stamp}-${i}`, left: 20 + i * 25 + Math.random() * 8, delay: i * 0.12 }))
+    setPetHearts((current) => [...current.slice(-6), ...hearts])
+    setTimeout(() => setPetHearts((current) => current.filter((heart) => !hearts.includes(heart))), 1950)
+  }
+
+  const pet = () => {
+    if (roamRef.current) return
+    setHidden(false)
+    burstHearts()
+    setPetted(true)
+    clearTimeout(petTimer.current)
+    petTimer.current = setTimeout(() => setPetted(false), 480)
+    petCountRef.current += 1
+    if (petCountRef.current >= 5) {
+      petCountRef.current = 0
+      setActivityLine(ACTIVITY_LINES.petSpin)
+      setActivity('spin')
+      clearTimeout(activityTimer.current)
+      activityTimer.current = setTimeout(() => setActivity(null), 1600)
+    } else {
+      setActivityLine(ACTIVITY_LINES.pet)
+    }
+  }
+
+  const foundHer = () => {
+    if (!hidden) return
+    setHidden(false)
+    setActivityLine(ACTIVITY_LINES.found)
+    burstHearts()
+    bark()
+  }
+
+  const toggleHide = () => {
+    if (roamRef.current) return
+    if (hidden) { foundHer(); return }
+    setActivity(null)
+    setActivityLine(ACTIVITY_LINES.hide)
+    setHidden(true)
+  }
+
+  // Aim mode: the next taps anywhere on the page throw the ball there.
+  useEffect(() => {
+    if (!aimMode || !isGoldie) return undefined
+    const onClick = (event) => {
+      if (roamRef.current) return
+      if (event.target.closest('.goldie-scene, button, a, input, select, textarea, [role="button"], .leaflet-container')) return
+      startFetch('ball', { x: event.clientX, y: event.clientY })
+    }
+    document.addEventListener('click', onClick, true)
+    document.body.classList.add('goldie-aim')
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      document.body.classList.remove('goldie-aim')
+    }
+  }, [aimMode, moving])
 
   const toggleWalk = () => {
     const r = roamRef.current
@@ -233,6 +348,7 @@ export default function LittleCompanion({ kind, animate }) {
     }
     if (r) return
     setActivity(null)
+    setHidden(false)
     setActivityLine(ACTIVITY_LINES.walk)
     if (!moving) return
     const home = homePos()
@@ -275,6 +391,15 @@ export default function LittleCompanion({ kind, animate }) {
   const pose = roam ? '' : activity ? ` pose-${activity}` : ''
   return (
     <>
+      {prints.map((print) => (
+        <svg key={print.id} className="paw-print" viewBox="0 0 24 24" style={{ transform: `translate(${print.x}px, ${print.y}px) rotate(${print.rot}deg)` }} aria-hidden="true">
+          <ellipse cx="12" cy="15.5" rx="5" ry="4.2" fill="#8f4058" />
+          <circle cx="4.8" cy="10" r="2.1" fill="#8f4058" />
+          <circle cx="9.3" cy="6.8" r="2.3" fill="#8f4058" />
+          <circle cx="14.7" cy="6.8" r="2.3" fill="#8f4058" />
+          <circle cx="19.2" cy="10" r="2.1" fill="#8f4058" />
+        </svg>
+      ))}
       {roam?.item && !roam.carrying && (
         <span
           className={roam.item.kind === 'ball' ? 'roam-ball' : 'roam-stick'}
@@ -300,6 +425,13 @@ export default function LittleCompanion({ kind, animate }) {
         {expanded && (
           <div className="goldie-menu">
             <p className="companion-message" role="status" aria-live="polite">{message}</p>
+            <div className="treat-jar" aria-label={`Treat jar: ${treats} of ${JAR_SIZE} treats earned today`}>
+              <span className="treat-jar-label">Treat jar</span>
+              <span className="treat-dots" aria-hidden="true">
+                {Array.from({ length: JAR_SIZE }, (_, i) => <i key={i} className={i < treats ? 'filled' : ''} />)}
+              </span>
+              <span className="treat-count">{treats}/{JAR_SIZE} today</span>
+            </div>
             <div className="activity-grid">
               <button type="button" className="btn-ghost" onClick={() => startFetch('ball')} disabled={!!roam}>
                 <Play size={15} aria-hidden="true" />
@@ -308,6 +440,30 @@ export default function LittleCompanion({ kind, animate }) {
               <button type="button" className="btn-ghost" onClick={() => startFetch('stick')} disabled={!!roam}>
                 <Bone size={15} aria-hidden="true" />
                 {fetching === 'stick' ? 'Go, Goldie, go!' : 'Throw the stick'}
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => { setAimMode(!aimMode); setActivityLine(aimMode ? '' : ACTIVITY_LINES.aim) }} aria-pressed={aimMode}>
+                <Crosshair size={15} aria-hidden="true" />
+                {aimMode ? 'Aim: on — tap anywhere!' : 'Tap-to-throw'}
+              </button>
+              <button type="button" className="btn-ghost" onClick={pet} disabled={!!roam}>
+                <Heart size={15} aria-hidden="true" />
+                Pet Goldie
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => startHomeActivity('sit', 2600)} disabled={!!roam}>
+                <Dog size={15} aria-hidden="true" />
+                Sit
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => startHomeActivity('shake', 2600)} disabled={!!roam}>
+                <Handshake size={15} aria-hidden="true" />
+                Shake paw
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => startHomeActivity('spin', 1600)} disabled={!!roam}>
+                <RotateCw size={15} aria-hidden="true" />
+                Spin
+              </button>
+              <button type="button" className="btn-ghost" onClick={toggleHide} disabled={!!roam}>
+                <EyeOff size={15} aria-hidden="true" />
+                {hidden ? 'Come out, Goldie!' : 'Hide & seek'}
               </button>
               <button type="button" className="btn-ghost" onClick={() => startHomeActivity('feed')}>
                 <Drumstick size={15} aria-hidden="true" />
@@ -338,11 +494,22 @@ export default function LittleCompanion({ kind, animate }) {
             {soundError && <p role="alert" className="mt-2 text-xs text-wine">{soundError}</p>}
           </div>
         )}
-        <div className="goldie-home">
+        <div className={`goldie-home ${hidden ? 'is-hidden' : ''}`} onClick={() => { if (hidden) foundHer() }}>
           <DogHouse />
-          <div className={`home-puppy${pose}`} style={{ visibility: roam ? 'hidden' : 'visible' }}>
+          {hidden && <span className="hidden-tail" aria-hidden="true" />}
+          <div
+            className={`home-puppy${pose}${petted ? ' is-petted' : ''}`}
+            style={{ visibility: roam ? 'hidden' : 'visible' }}
+            onClick={pet}
+            role="button"
+            aria-label="Pet Goldie"
+            title="Pet Goldie"
+          >
             <GoldenPuppy />
           </div>
+          {petHearts.map((heart) => (
+            <span key={heart.id} className="pet-heart" style={{ left: `${heart.left}px`, animationDelay: `${heart.delay}s` }} aria-hidden="true">💗</span>
+          ))}
           {!roam && activity === 'feed' && <span className="food-bowl" aria-hidden="true"><i /><i /><i /></span>}
           {!roam && activity === 'bath' && (
             <div className="bath-tub" aria-hidden="true">
