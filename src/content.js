@@ -663,6 +663,8 @@ i love you, yaar. please be my pandhi forever. 🐷💞`,
 even when we have our odds, we have a cute way of blending them — a cute way of liking each other, loving each other, compromising for each other.`,
       signoff: 'my best, my love. i love you. 💗',
     },
+    // The last letter, kept again at the end of the archive at Rajesh's request.
+    { ...handwrittenLetter },
   ],
 
   // The Love Letter (finale). Change `version` whenever a new letter is added;

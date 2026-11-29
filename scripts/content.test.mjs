@@ -52,8 +52,11 @@ test('the current letter is archived first in past letters and the love letter s
   assert.ok(current.imageAlt)
   assert.ok(current.preview)
   assert.match(current.date, /October 21, 2026.*11:47 AM.*added/)
-  assert.equal(content.previousLetters.length, 3)
-  for (const letter of content.previousLetters.slice(1)) {
+  assert.equal(content.previousLetters.length, 4)
+  // The same last letter is kept again as the fourth entry.
+  assert.equal(content.previousLetters[3].image, current.image)
+  assert.equal(content.previousLetters[3].date, current.date)
+  for (const letter of content.previousLetters.slice(1, 3)) {
     assert.ok(letter.body.length > 0)
     assert.ok(letter.signoff.length > 0)
   }

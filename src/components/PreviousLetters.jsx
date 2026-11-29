@@ -47,7 +47,7 @@ export default function PreviousLetters({ onClose }) {
             ) : (
               letters.map((letter, index) => (
                 <motion.button
-                  key={`${letter.date}-${letter.title}`}
+                  key={`${letter.date}-${letter.title}-${index}`}
                   whileTap={tap}
                   whileHover={{ y: -3 }}
                   onClick={() => {
