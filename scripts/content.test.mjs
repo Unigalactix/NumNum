@@ -44,14 +44,14 @@ test('every source photo has an individual sticker and notification card', () =>
   }
 })
 
-test('the new image letter is featured, dated, archived first, and keeps text letters intact', () => {
-  assert.equal(content.finale.awaiting, false)
-  assert.equal(content.finale.image, content.previousLetters[0].image)
-  assert.match(content.finale.date, /October 21, 2026.*11:47 AM.*added/)
-  assert.ok(assetExists(content.finale.image))
-  assert.ok(content.finale.imageAlt)
-  assert.ok(content.previousLetters[0].preview)
-  assert.equal(typeof content.finale.body, 'string')
+test('the current letter is archived first in past letters and the love letter stays open', () => {
+  assert.equal(content.finale.awaiting, true)
+  const current = content.previousLetters[0]
+  assert.ok(current.image)
+  assert.ok(assetExists(current.image))
+  assert.ok(current.imageAlt)
+  assert.ok(current.preview)
+  assert.match(current.date, /October 21, 2026.*11:47 AM.*added/)
   assert.equal(content.previousLetters.length, 3)
   for (const letter of content.previousLetters.slice(1)) {
     assert.ok(letter.body.length > 0)

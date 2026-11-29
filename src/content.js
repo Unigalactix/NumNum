@@ -668,8 +668,9 @@ even when we have our odds, we have a cute way of blending them — a cute way o
   // The Love Letter (finale). Change `version` whenever a new letter is added;
   // this resets progress and creates a fresh set of five required games.
   finale: {
-    ...handwrittenLetter,
+    awaiting: true,
     version: '2026-10-21T11:47-07:00',
-    awaiting: false,
+    title: 'The Love Letter',
+    body: 'Awaiting a new letter…',
   },
 }

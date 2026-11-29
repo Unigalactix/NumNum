@@ -205,6 +205,22 @@ export default function App() {
     setView('hub')
   }
 
+  // From the home story map: open History, then scroll to that moment's card.
+  const handleJumpToMoment = (date) => {
+    setView('history')
+    const anchor = `moment-${date.replace(/[^a-z0-9]+/gi, '-')}`
+    let tries = 0
+    const attempt = () => {
+      const el = document.getElementById(anchor)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        return
+      }
+      if (tries++ < 20) setTimeout(attempt, 100)
+    }
+    setTimeout(attempt, 80)
+  }
+
   if (!cycleReady) {
     return (
       <div className="grid min-h-screen place-items-center text-6xl" aria-label="Preparing our little world">
@@ -259,6 +275,7 @@ export default function App() {
             <Hub
               onOpenGame={(id) => setView(id)}
               onOpenFinale={() => setView('finale')}
+              onJumpToMoment={handleJumpToMoment}
             />
             <Footer onAskReset={() => setAskReset(true)} />
           </motion.div>

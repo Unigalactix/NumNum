@@ -22,6 +22,7 @@ import {
   Target,
 } from 'lucide-react'
 import { content } from '../content'
+import StoryMap from './StoryMap'
 import { DAILY_GAME_COUNT, useStore } from '../store'
 import { useSound } from '../hooks/useSound'
 import { gentle, tap } from '../lib/motion'
@@ -100,6 +101,7 @@ function GameGrid({ games, completed, required = false, onOpenGame, play }) {
 export default function Hub({
   onOpenGame,
   onOpenFinale,
+  onJumpToMoment,
 }) {
   const play = useSound()
   const [lockHint, setLockHint] = useState(false)
@@ -300,6 +302,12 @@ export default function Hub({
           })}
         </div>
       </section>
+
+      <StoryMap
+        places={content.places || []}
+        moments={content.history || []}
+        onJump={onJumpToMoment}
+      />
 
       <AnimatePresence>
         {lockHint && (

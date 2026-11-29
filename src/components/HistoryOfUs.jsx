@@ -12,7 +12,6 @@ import { useSound } from '../hooks/useSound'
 import { gentle, pageTransition, tap } from '../lib/motion'
 import Modal from './Modal'
 import OnThisDay from './OnThisDay'
-import StoryMap from './StoryMap'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -138,8 +137,6 @@ export default function HistoryOfUs({ onClose }) {
           </div>
         </motion.section>
       )}
-
-      <StoryMap places={places} moments={moments} onJump={jumpToMoment} />
 
       <div className="relative mx-auto mt-14 max-w-4xl">
         <div className="absolute bottom-5 left-[1.15rem] top-5 w-px bg-[#d8ced2] sm:left-1/2 sm:-translate-x-1/2" />
