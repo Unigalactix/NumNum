@@ -40,7 +40,7 @@ export default function StickerBook({ onClose }) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
+    <div className="mx-auto w-full max-w-[1720px] px-5 pb-24 pt-10 sm:px-8 sm:pt-14 xl:px-12">
       <button
         onClick={() => {
           play('click')

@@ -302,7 +302,7 @@ export default function App() {
           <motion.div
             key={view}
             {...pageTransition}
-            className="mx-auto max-w-5xl px-5 pb-24 pt-10"
+            className="mx-auto w-full max-w-[1720px] px-5 pb-24 pt-10 sm:px-8 xl:px-12"
           >
             <div className="mb-6 flex items-center gap-4">
               <motion.button
@@ -387,7 +387,7 @@ export default function App() {
 
 function Footer({ onAskReset }) {
   return (
-    <footer className="mx-auto flex max-w-6xl justify-center border-t border-[#e4dde0] px-5 py-8 sm:px-6">
+    <footer className="mx-auto flex w-full max-w-[1720px] justify-center border-t border-[#e4dde0] px-5 py-8 sm:px-8 xl:px-12">
       <button
         onClick={onAskReset}
         className="flex items-center gap-2 rounded-lg border border-[#e4dde0] bg-white/80 px-3 py-2 text-xs font-semibold text-muted transition hover:border-wine/35 hover:text-wine"

@@ -15,7 +15,7 @@ export default function PreviousLetters({ onClose }) {
   const [openIdx, setOpenIdx] = useState(null)
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
+    <div className="mx-auto w-full max-w-[1720px] px-5 pb-24 pt-10 sm:px-8 sm:pt-14 xl:px-12">
       <button
         onClick={() => {
           play('click')
@@ -39,7 +39,7 @@ export default function PreviousLetters({ onClose }) {
 
       <AnimatePresence mode="wait">
         {openIdx === null ? (
-          <motion.div key="list" {...pageTransition} className="mt-12 grid gap-4 sm:grid-cols-2">
+          <motion.div key="list" {...pageTransition} className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {letters.length === 0 ? (
               <p className="col-span-full text-center text-[#7a5570]">
                 No letters yet — the first one is on its way 💗

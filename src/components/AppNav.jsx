@@ -14,7 +14,7 @@ const ITEMS = [
 export default function AppNav({ view, onNavigate, world }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#e4dde0]/80 bg-porcelain/85 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-y-2 px-2 py-2 sm:px-6">
+      <div className="mx-auto flex min-h-16 w-full max-w-[1720px] flex-wrap items-center justify-between gap-y-2 px-3 py-2 sm:px-8 xl:px-12">
         <button
           onClick={() => onNavigate('hub')}
           className="group flex items-center gap-3 text-left"

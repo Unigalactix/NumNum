@@ -62,7 +62,7 @@ const GAME_BY_ID = Object.fromEntries(ALL_GAMES.map((game) => [game.id, game]))
 
 function GameGrid({ games, completed, required = false, onOpenGame, play }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
       {games.map((game, index) => {
         const isDone = !!completed[game.id]
         const Icon = game.icon
@@ -140,7 +140,7 @@ export default function Hub({
   const polaroidSrc = polaroidMatch?.path || `assets/${polaroidName}.jpg`
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
+    <div className="mx-auto w-full max-w-[1720px] px-5 pb-24 pt-10 sm:px-8 sm:pt-14 xl:px-12">
       <motion.header
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -346,7 +346,7 @@ export default function Hub({
           <p className="text-sm text-muted">Play together, with optional bot guests.</p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {COUPLE_GAMES.map((game, index) => {
             const Icon = game.icon
             return (
