@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, ImageOff, Maximize2, X } from 'lucide-react'
 import { content } from '../content'
 import { useSound } from '../hooks/useSound'
 import { spring } from '../lib/motion'
@@ -122,6 +122,19 @@ export default function StickerBook({ onClose }) {
             <p className="mt-3 text-sm leading-relaxed text-muted">{page.caption}</p>
             <p className="mt-2 text-xs font-semibold uppercase text-sage" style={{ letterSpacing: '0.1em' }}>
               {page.stickers.length} individual stickers
+            </p>
+
+            <a
+              href={pageUrl(`assets/stickers/downloads/${page.key}.zip`)}
+              download
+              onClick={() => play('click')}
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#e4dde0] bg-white/75 px-3.5 py-2 text-sm font-semibold text-wine transition hover:border-wine/35 hover:bg-white"
+            >
+              <Download size={15} aria-hidden="true" />
+              Download this pack
+            </a>
+            <p className="mt-2.5 text-xs leading-relaxed text-muted">
+              A zip of WhatsApp-ready stickers (512×512 WebP) — import it with any sticker maker app, or use the images in Instagram stories and DMs.
             </p>
 
             <div className="mt-8 grid gap-1">
