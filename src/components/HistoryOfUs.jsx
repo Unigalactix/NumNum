@@ -51,6 +51,8 @@ function chapterFor(chapters, iso) {
 
 // A smooth curve through the moment points (Catmull-Rom as cubic Beziers),
 // so the story reads as one flowing journey rather than a straight line.
+const TILE_TINTS = ['bg-[#f6e9ed]', 'bg-[#e4eee8]', 'bg-[#ece7f2]', 'bg-[#f7e8dc]']
+
 function smoothPath(points) {
   if (points.length < 2) return ''
   let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`
@@ -90,11 +92,22 @@ export default function HistoryOfUs({ onClose }) {
     timeline.push({ type: 'moment', moment, index })
   })
 
+  const [photosOnly, setPhotosOnly] = useState(false)
+  const photoMoments = moments.filter((moment) => moment.image || moment.images?.length > 0)
+
   const jumpToMoment = (date) => {
     play('click')
-    document
-      .getElementById(momentAnchor(date))
-      ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
+    const scroll = () => {
+      document
+        .getElementById(momentAnchor(date))
+        ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
+    }
+    if (photosOnly) {
+      setPhotosOnly(false)
+      setTimeout(scroll, 90)
+      return
+    }
+    scroll()
   }
   const timelineRef = useRef(null)
   const articleRefs = useRef([])
@@ -108,6 +121,7 @@ export default function HistoryOfUs({ onClose }) {
       const container = timelineRef.current
       if (!container) return
       const width = container.clientWidth
+      if (width === 0) return
       const height = container.clientHeight
       const mobile = width < 640
       const cardW = Math.min(width / 2 - 32, 544)
@@ -239,7 +253,65 @@ export default function HistoryOfUs({ onClose }) {
         </motion.section>
       )}
 
-      <div className="relative mt-14" ref={timelineRef}>
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-3">
+        <p className="editorial-label">{photosOnly ? 'The gallery — every photo moment' : 'The timeline — our story so far'}</p>
+        <div className="view-toggle flex gap-2" role="group" aria-label="Story view">
+          <button type="button" className="btn-ghost !px-3" aria-pressed={!photosOnly} onClick={() => { play('click'); setPhotosOnly(false) }}>
+            All moments
+          </button>
+          <button type="button" className="btn-ghost !px-3" aria-pressed={photosOnly} onClick={() => { play('click'); setPhotosOnly(true) }}>
+            <ImageIcon size={15} aria-hidden="true" />
+            Photos only · {photoMoments.length}
+          </button>
+        </div>
+      </div>
+
+      {photosOnly && (
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {photoMoments.map((moment, i) => {
+            const photos = moment.images || [moment]
+            const first = photos[0]
+            return (
+              <motion.button
+                key={`${moment.date}-${moment.title}`}
+                type="button"
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={reduceMotion ? { duration: 0 } : { ...gentle, delay: (i % 4) * 0.05 }}
+                onClick={() => {
+                  play('click')
+                  setPhotoIndex(0)
+                  setSelectedImage(moment)
+                }}
+                className="surface group overflow-hidden rounded-xl text-left"
+              >
+                <span className="relative block overflow-hidden">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${first.image}`}
+                    alt={first.imageAlt || ''}
+                    loading="lazy"
+                    className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  {photos.length > 1 && (
+                    <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white">
+                      {photos.length} photos
+                    </span>
+                  )}
+                </span>
+                <span className="block p-4">
+                  <span className="editorial-label text-wine">{moment.date}</span>
+                  <span className="mt-1.5 block font-display text-lg leading-tight text-ink">
+                    {moment.emoji} {moment.title}
+                  </span>
+                </span>
+              </motion.button>
+            )
+          })}
+        </div>
+      )}
+
+      <div className={`relative mt-6 ${photosOnly ? 'hidden' : ''}`} ref={timelineRef}>
         <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full" aria-hidden="true">
           <defs>
             <linearGradient id="story-flow" x1="0" y1="0" x2="0" y2="1">
@@ -312,8 +384,18 @@ export default function HistoryOfUs({ onClose }) {
                 }`}
               >
                 <div className="surface w-full max-w-[34rem] rounded-xl p-5 text-left sm:p-6">
+                  {!moment.image && !(moment.images?.length > 0) && (
+                    <div
+                      className={`mb-4 grid h-28 place-items-center rounded-lg ring-1 ring-inset ring-black/5 ${TILE_TINTS[index % TILE_TINTS.length]}`}
+                      aria-hidden="true"
+                    >
+                      <span className="text-5xl">{moment.emoji}</span>
+                    </div>
+                  )}
                   <div className="flex items-start gap-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blush/55 text-lg">{moment.emoji}</span>
+                    {(moment.image || moment.images?.length > 0) && (
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blush/55 text-lg">{moment.emoji}</span>
+                    )}
                     <div>
                       <p className="editorial-label text-wine">
                         {moment.date}
