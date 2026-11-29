@@ -389,6 +389,18 @@ h3 {
 .goldie-runner { position: absolute; right: 14px; bottom: 0; width: 125px; }
 .goldie-runner .golden-puppy { animation: puppy-bound 0.22s ease-in-out infinite alternate; }
 .runway-ball { position: absolute; right: 64px; bottom: 16px; height: 14px; width: 14px; border-radius: 50%; background: #a2ac42; border: 1px solid #6e7b24; }
+.runway-stick { position: absolute; right: 58px; bottom: 22px; height: 7px; width: 36px; border-radius: 4px; background: #9a6a3f; border: 1px solid #77512c; }
+.goldie-follower { position: fixed; left: 0; top: 0; width: 96px; z-index: 36; pointer-events: none; }
+.goldie-follower .golden-puppy { width: 96px; height: 74px; }
+.goldie-follower.is-walking .golden-puppy { animation: puppy-bound 0.22s ease-in-out infinite alternate; }
+.activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.activity-grid .btn-ghost { justify-content: flex-start; font-size: 12.5px; padding: 7px 9px; }
+.puppy-prop { position: absolute; font-size: 21px; line-height: 1; z-index: 2; }
+.prop-float { animation: prop-float 1.5s ease-in-out infinite alternate; }
+.puppy-walk.is-feed .golden-puppy { animation: puppy-bound 0.3s ease-in-out infinite alternate; }
+.puppy-walk.is-bath .golden-puppy { animation: puppy-shake 0.16s ease-in-out infinite alternate; }
+.puppy-walk.is-rub { transform: rotate(-8deg) translateY(5px); transition: transform 0.4s ease; }
+.puppy-walk.is-nap .golden-puppy { animation: nap-breathe 2.2s ease-in-out infinite alternate; }
 .cartoon-corner-icon { display: grid; place-items: center; height: 75px; color: var(--color-wine); }
 .companion-message { margin: 12px 0; min-height: 60px; font-size: 13px; line-height: 1.6; color: var(--color-muted); }
 .companion-play button:disabled { opacity: 0.6; }
@@ -398,6 +410,9 @@ h3 {
 @keyframes soft-rain { to { transform: translate(-80px, 110vh); } }
 @keyframes tail-wag { to { transform: rotate(14deg); } }
 @keyframes puppy-bound { to { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes prop-float { to { transform: translateY(-8px); } }
+@keyframes puppy-shake { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes nap-breathe { to { transform: scale(1.03) translateY(1px); } }
 
 [data-ambient-motion="off"] .world-atmosphere *,
 [data-ambient-motion="off"] .little-companion * {

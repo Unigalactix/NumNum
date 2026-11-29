@@ -131,6 +131,8 @@ export const content = {
     { emoji: '🐕', label: 'Golden retriever' },
     { emoji: '🥞', label: 'Masala dosa' },
     { emoji: '💜', label: 'Purple' },
+    { emoji: '🥭', label: 'Mango mochi' },
+    { emoji: '🍝', label: 'Pasta' },
   ],
 
   // Reasons revealed by the Love Meter game

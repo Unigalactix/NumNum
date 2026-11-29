@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown, Dog, Play, Tv, Volume2 } from 'lucide-react'
+import { Bath, Bone, ChevronDown, Dog, Drumstick, Footprints, Heart, Moon, Play, Tv, Volume2 } from 'lucide-react'
 import { noteCollections } from '../loveNotes'
 import { playGoldieBark } from '../lib/goldieSound'
 
@@ -25,15 +25,49 @@ function GoldenPuppy() {
   )
 }
 
+const ACTIVITY_LINES = {
+  stick: 'A stick! Even better than the ball. Goldie is off! 🪵🐾',
+  feed: 'Nom nom nom… Goldie says thank you for dinner. 🍗',
+  bath: 'Splash splash! Somebody is all clean and fluffy now. 🛁',
+  rub: 'Belly up! That is the happiest puppy in the whole world. 💗',
+  nap: 'Shhh… Goldie is dreaming of mango mochi. 💤',
+  walk: 'Walkies! Goldie will follow your cursor anywhere. 🦮',
+  walkStop: 'Walk over. Goldie is happily tired now. 🐾',
+}
+
+const YARD_PROPS = {
+  feed: [{ emoji: '🍗', left: '18px', bottom: '6px' }],
+  bath: [
+    { emoji: '🫧', left: '30px', top: '2px' },
+    { emoji: '🫧', left: '74px', top: '14px' },
+    { emoji: '🫧', left: '52px', top: '0px' },
+  ],
+  rub: [
+    { emoji: '💗', left: '26px', top: '4px' },
+    { emoji: '💗', left: '80px', top: '12px' },
+  ],
+  nap: [{ emoji: '💤', left: '84px', top: '0px' }],
+}
+
 export default function LittleCompanion({ kind, animate }) {
   const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [expanded, setExpanded] = useState(false)
   const [fetching, setFetching] = useState(false)
+  const [fetchProp, setFetchProp] = useState('ball')
+  const [activity, setActivity] = useState(null)
+  const [walking, setWalking] = useState(false)
   const [messageIndex, setMessageIndex] = useState(-1)
+  const [activityLine, setActivityLine] = useState('')
   const [travel, setTravel] = useState(0)
   const [barking, setBarking] = useState(false)
   const [soundError, setSoundError] = useState('')
+  const [pupPos, setPupPos] = useState({ x: -200, y: -200 })
+  const [pupFlip, setPupFlip] = useState(false)
+  const [pupMoving, setPupMoving] = useState(false)
   const timer = useRef()
+  const activityTimer = useRef()
+  const posRef = useRef({ x: -200, y: -200 })
+  const targetRef = useRef({ x: -200, y: -200 })
   const moving = animate && !reduceMotion
   const isGoldie = kind === 'goldie'
   const notes = noteCollections[isGoldie ? 'goldie' : 'cartoon']
@@ -52,8 +86,14 @@ export default function LittleCompanion({ kind, animate }) {
 
   useEffect(() => {
     setFetching(false)
+    setActivity(null)
+    setWalking(false)
     setMessageIndex(-1)
-    return () => clearTimeout(timer.current)
+    setActivityLine('')
+    return () => {
+      clearTimeout(timer.current)
+      clearTimeout(activityTimer.current)
+    }
   }, [kind])
 
   useEffect(() => {
@@ -71,15 +111,75 @@ export default function LittleCompanion({ kind, animate }) {
     }
   }, [moving])
 
-  const play = () => {
+  // Walkies: Goldie trots after the cursor, easing toward it and turning
+  // to face the way she is going.
+  useEffect(() => {
+    if (!walking || !moving) return undefined
+    const onMove = (event) => {
+      targetRef.current = { x: event.clientX, y: event.clientY }
+      if (posRef.current.x < -100) {
+        posRef.current = { x: event.clientX, y: event.clientY }
+      }
+    }
+    window.addEventListener('pointermove', onMove)
+    let raf
+    const step = () => {
+      const pos = posRef.current
+      const target = targetRef.current
+      const dx = target.x - pos.x
+      const dy = target.y - pos.y
+      pos.x += dx * 0.07
+      pos.y += dy * 0.07
+      if (Math.abs(dx) > 6) setPupFlip(dx < 0)
+      setPupMoving(Math.abs(dx) + Math.abs(dy) > 14)
+      setPupPos({ x: pos.x, y: pos.y })
+      raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(raf)
+    }
+  }, [walking, moving])
+
+  const startFetch = (prop) => {
     if (fetching) return
-    setMessageIndex((index) => (index + 1) % notes.length)
+    setWalking(false)
+    setActivity(null)
+    if (prop === 'ball') {
+      setMessageIndex((index) => (index + 1) % notes.length)
+      setActivityLine('')
+    } else {
+      setActivityLine(ACTIVITY_LINES.stick)
+    }
     if (isGoldie && moving && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setFetchProp(prop)
       setTravel(Math.max(0, document.documentElement.clientWidth - 150))
       setFetching(true)
       timer.current = setTimeout(() => setFetching(false), 4400)
     }
   }
+
+  const startYardActivity = (name) => {
+    setWalking(false)
+    setActivityLine(ACTIVITY_LINES[name])
+    setActivity(name)
+    clearTimeout(activityTimer.current)
+    activityTimer.current = setTimeout(() => setActivity(null), 3600)
+  }
+
+  const toggleWalk = () => {
+    if (walking) {
+      setWalking(false)
+      setActivityLine(ACTIVITY_LINES.walkStop)
+    } else {
+      setActivity(null)
+      setActivityLine(ACTIVITY_LINES.walk)
+      setWalking(true)
+    }
+  }
+
+  const play = () => startFetch('ball')
 
   const bark = async () => {
     setBarking(true)
@@ -94,6 +194,13 @@ export default function LittleCompanion({ kind, animate }) {
     }
   }
 
+  const message = activityLine
+    || (messageIndex < 0
+      ? isGoldie
+        ? 'Throw a ball and watch Goldie fetch it across your screen. 🐶🎾'
+        : 'A little Shin-chan break? Here are our own silly notes to go with it. 📺💛'
+      : notes[messageIndex].body)
+
   return (
     <>
     {isGoldie && fetching && moving && (
@@ -103,7 +210,22 @@ export default function LittleCompanion({ kind, animate }) {
             <GoldenPuppy />
           </motion.div>
         </motion.div>
-        <motion.span className="runway-ball" initial={{ x: 0, y: 0 }} animate={{ x: [0, -travel, -travel, 0], y: [0, -70, -30, -30] }} transition={{ duration: 4.4, times: [0, 0.25, 0.56, 1], ease: 'easeInOut' }} />
+        {fetchProp === 'ball' ? (
+          <motion.span className="runway-ball" initial={{ x: 0, y: 0 }} animate={{ x: [0, -travel, -travel, 0], y: [0, -70, -30, -30] }} transition={{ duration: 4.4, times: [0, 0.25, 0.56, 1], ease: 'easeInOut' }} />
+        ) : (
+          <motion.span className="runway-stick" initial={{ x: 0, y: 0, rotate: 24 }} animate={{ x: [0, -travel, -travel, 0], y: [0, -64, -26, -26], rotate: [24, 200, 340, 340] }} transition={{ duration: 4.4, times: [0, 0.25, 0.56, 1], ease: 'easeInOut' }} />
+        )}
+      </div>
+    )}
+    {isGoldie && walking && moving && (
+      <div
+        className={`goldie-follower can-move ${pupMoving ? 'is-walking' : ''}`}
+        style={{ transform: `translate(${pupPos.x - 48}px, ${pupPos.y - 6}px)` }}
+        aria-hidden="true"
+      >
+        <div style={{ transform: `scaleX(${pupFlip ? 1 : -1})` }}>
+          <GoldenPuppy />
+        </div>
       </div>
     )}
     <aside className={`little-companion ${expanded ? 'is-open' : ''}`} aria-label={isGoldie ? 'Goldie puppy companion' : 'Cartoon corner'}>
@@ -116,32 +238,68 @@ export default function LittleCompanion({ kind, animate }) {
         <div id="companion-play" className="companion-play">
           {isGoldie ? (
             <div className={`puppy-yard ${moving ? 'can-move' : ''}`}>
-              <div className="puppy-walk" style={{ visibility: fetching ? 'hidden' : 'visible' }}>
+              <div
+                className={`puppy-walk ${activity ? `is-${activity}` : ''}`}
+                style={{ visibility: fetching ? 'hidden' : 'visible' }}
+              >
                 <GoldenPuppy />
               </div>
+              {activity && (YARD_PROPS[activity] || []).map((prop, i) => (
+                <span key={i} className="puppy-prop prop-float" style={{ left: prop.left, top: prop.top, bottom: prop.bottom }} aria-hidden="true">
+                  {prop.emoji}
+                </span>
+              ))}
             </div>
           ) : (
             <div className="cartoon-corner-icon"><Tv size={40} aria-hidden="true" /></div>
           )}
           <p className="companion-message" role="status" aria-live="polite">
-            {messageIndex < 0
-              ? isGoldie
-                ? 'Throw a ball and watch Goldie fetch it across your screen. 🐶🎾'
-                : 'A little Shin-chan break? Here are our own silly notes to go with it. 📺💛'
-              : notes[messageIndex].body}
+            {message}
           </p>
-          <button type="button" className="btn-ghost w-full" onClick={play} disabled={fetching}>
-            <Play size={15} aria-hidden="true" />
-            {isGoldie ? (fetching ? 'Go, Goldie, go!' : 'Throw the ball') : 'A little nonsense'}
-          </button>
-          {isGoldie && (
+          {isGoldie ? (
             <>
-              <button type="button" className="btn-ghost mt-2 w-full" onClick={bark} disabled={barking}>
-                <Volume2 size={16} aria-hidden="true" />{barking ? 'Woof woof!' : 'Hear Goldie woof'}
-              </button>
+              <div className="activity-grid">
+                <button type="button" className="btn-ghost" onClick={() => startFetch('ball')} disabled={fetching}>
+                  <Play size={15} aria-hidden="true" />
+                  {fetching && fetchProp === 'ball' ? 'Go, Goldie, go!' : 'Throw the ball'}
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => startFetch('stick')} disabled={fetching}>
+                  <Bone size={15} aria-hidden="true" />
+                  {fetching && fetchProp === 'stick' ? 'Go, Goldie, go!' : 'Throw the stick'}
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => startYardActivity('feed')}>
+                  <Drumstick size={15} aria-hidden="true" />
+                  Feed me
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => startYardActivity('bath')}>
+                  <Bath size={15} aria-hidden="true" />
+                  Bath time
+                </button>
+                <button type="button" className="btn-ghost" onClick={toggleWalk} aria-pressed={walking}>
+                  <Footprints size={15} aria-hidden="true" />
+                  {walking ? 'Stop the walk' : 'Take me on a walk'}
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => startYardActivity('rub')}>
+                  <Heart size={15} aria-hidden="true" />
+                  Belly rub
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => startYardActivity('nap')}>
+                  <Moon size={15} aria-hidden="true" />
+                  Nap time
+                </button>
+                <button type="button" className="btn-ghost" onClick={bark} disabled={barking}>
+                  <Volume2 size={15} aria-hidden="true" />
+                  {barking ? 'Woof woof!' : 'Hear Goldie woof'}
+                </button>
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">Sound plays here only when tapped. Browser push notifications use your device’s sound, not custom barks.</p>
               {soundError && <p role="alert" className="mt-2 text-xs text-wine">{soundError}</p>}
             </>
+          ) : (
+            <button type="button" className="btn-ghost w-full" onClick={play} disabled={fetching}>
+              <Play size={15} aria-hidden="true" />
+              A little nonsense
+            </button>
           )}
         </div>
       )}
