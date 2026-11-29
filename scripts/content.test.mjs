@@ -13,6 +13,10 @@ test('October memories stay chronological and include both festival photos', () 
     'October 3rd, 2026',
     'October 5th, 2026',
     'October 17th, 2026',
+    'October 24th, 2026',
+    'October 25th, 2026',
+    'October 30th, 2026',
+    'October 31st, 2026',
   ])
   assert.equal(october[3].images.length, 2)
   for (const moment of content.history) {
