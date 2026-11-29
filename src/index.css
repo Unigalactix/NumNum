@@ -346,6 +346,36 @@ h3 {
 [data-sky="rainy"] .sky-sun { display: none; }
 .sky-rain { display: none; }
 [data-sky="rainy"] .sky-rain { display: block; }
+/* The automatic sky: one mood per part of the day */
+.sky-tint { position: absolute; inset: 0; }
+[data-sky="dawn"] .sky-tint { background: linear-gradient(180deg, #f3c6b055, #f7e3d033 42%, transparent 68%); }
+[data-sky="dawn"] .sky-sun { top: 290px; opacity: 0.85; background: #f0b18359; box-shadow: 0 0 0 20px #f2c0941c, 0 0 0 44px #f2c09410; }
+[data-sky="dawn"] .sky-cloud { opacity: 0.55; }
+[data-sky="day"] .sky-cloud { opacity: 0.2; }
+[data-sky="dusk"] .sky-tint { background: linear-gradient(180deg, #8f40582e, #c47b8a22 45%, transparent 72%); }
+[data-sky="dusk"] .sky-sun { top: 330px; background: #e79a7359; box-shadow: 0 0 0 22px #e79a731c, 0 0 0 48px #e79a7310; }
+[data-sky="dusk"] .sky-cloud { opacity: 0.6; background: #c9a3ad38; }
+[data-sky="night"] .night-sky { display: block; }
+[data-sky="night"] .day-sky { display: none; }
+[data-theme="light"][data-sky="night"] .night-sky { background: linear-gradient(180deg, #dbe1ef, #e9e2ec 58%, transparent 88%); }
+[data-theme="light"][data-sky="night"] .sky-star { background: #8ea3cc; opacity: 0.8; }
+[data-theme="light"][data-sky="night"] .sky-moon { box-shadow: inset -17px -5px 0 #d8c49a; opacity: 0.95; }
+/* Winter in Seattle: pale porcelain, soft snowfall, deeper wine */
+[data-theme="light"][data-sky="winter"] { --wine-rgb: 114 37 61; --button-wine: #72253d; }
+[data-sky="winter"] .sky-tint { background: linear-gradient(180deg, #edf0f3d9, #f4f1ec88 46%, transparent 75%); }
+[data-sky="winter"] .sky-sun { opacity: 0.16; }
+[data-sky="winter"] .sky-cloud { opacity: 0.9; background: #cfd8dd45; }
+.sky-snow { display: none; }
+[data-sky="winter"] .sky-snow { display: block; }
+.sky-snow i {
+  position: absolute;
+  top: -3%;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #dde5ea;
+  opacity: 0.9;
+  animation: soft-snowfall linear infinite;
+}
 .sky-rain i {
   position: absolute;
   top: -5%;
@@ -433,12 +463,24 @@ h3 {
 .carry-ball, .carry-stick { position: absolute; left: 2px; top: 44px; }
 .carry-stick { transform: rotate(18deg); }
 .cartoon-corner-icon { display: grid; place-items: center; height: 75px; color: var(--color-wine); }
+/* Polaroid of the day, on Home */
+.polaroid-card { display: flex; flex-direction: column; gap: 7px; padding: 14px 14px 12px; text-align: left; background: #fff; border: 1px solid var(--color-line); border-radius: 12px; box-shadow: 0 5px 24px #00000010; }
+.polaroid-frame { display: block; overflow: hidden; border: 1px solid #eee7ea; border-radius: 4px; }
+.polaroid-frame img { display: block; width: 100%; height: 188px; object-fit: cover; }
+.polaroid-caption { font-family: 'Dancing Script', cursive; font-size: 21px; line-height: 1.15; color: var(--color-ink); }
 .companion-message { margin: 12px 0; min-height: 60px; font-size: 13px; line-height: 1.6; color: var(--color-muted); }
 .companion-play button:disabled { opacity: 0.6; }
 
 @keyframes star-breathe { to { opacity: 0.85; } }
 @keyframes cloud-drift { to { transform: translateX(55px); } }
 @keyframes soft-rain { to { transform: translate(-80px, 110vh); } }
+@keyframes soft-snowfall {
+  0% { transform: translate(0, -3vh); }
+  25% { transform: translate(14px, 27vh); }
+  50% { transform: translate(-10px, 55vh); }
+  75% { transform: translate(12px, 82vh); }
+  100% { transform: translate(-6px, 110vh); }
+}
 @keyframes tail-wag { to { transform: rotate(14deg); } }
 @keyframes prop-float { to { transform: translateY(-8px); } }
 @keyframes nap-breathe { to { transform: scale(1.03) translateY(1px); } }

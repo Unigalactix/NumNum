@@ -21,7 +21,9 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react'
-import { content } from '../content'
+import { content, stickerPages } from '../content'
+import { loveNoteForSlot } from '../loveNotes'
+import OnThisDay from './OnThisDay'
 import StoryMap from './StoryMap'
 import { DAILY_GAME_COUNT, useStore } from '../store'
 import { useSound } from '../hooks/useSound'
@@ -116,6 +118,27 @@ export default function Hub({
   // The Love Letter opens when it's awaiting a new letter, or once all games are done.
   const finaleReady = allDone || !!content.finale.awaiting
 
+  // The Today strip: today's love note, the days-together count, and a
+  // polaroid keepsake that rotates with the calendar.
+  const now = new Date()
+  const epochDay = Math.floor(Date.now() / 86400000)
+  const period = now.getHours() < 12 ? 'morning' : now.getHours() < 18 ? 'afternoon' : 'night'
+  const todayNote = loveNoteForSlot(epochDay, period)
+  const storyStart = (content.history || []).find((moment) => moment.countLabel === 'since we matched')?.since || '2026-04-03'
+  const [startYear, startMonth, startDay] = storyStart.split('-').map(Number)
+  const daysTogether = Math.max(0, Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(startYear, startMonth - 1, startDay)) / 86400000))
+  const todayLabel = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+  const keepsakePage = stickerPages.find((page) => page.key === 'photo-memories')
+  const polaroidSticker = keepsakePage?.stickers[epochDay % keepsakePage.stickers.length]
+  const polaroidName = (polaroidSticker?.file.split('/').pop() || '').replace(/^photo-/, '').replace(/\.png$/, '')
+  const polaroidMatch = (content.history || [])
+    .flatMap((moment) => [moment.image, ...(moment.images || []).map((photo) => photo.image)]
+      .filter(Boolean)
+      .map((path) => ({ path, moment })))
+    .find(({ path }) => path.split('/').pop().replace(/\.(jpg|png)$/, '') === polaroidName)
+  const polaroidMoment = polaroidMatch?.moment
+  const polaroidSrc = polaroidMatch?.path || `assets/${polaroidName}.jpg`
+
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-6 sm:pt-14">
       <motion.header
@@ -148,6 +171,58 @@ export default function Hub({
           </div>
         </div>
       </motion.header>
+
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mt-10 grid gap-5 lg:grid-cols-[1fr_300px]"
+        aria-labelledby="today-title"
+      >
+        <div className="surface rounded-xl p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="editorial-label text-wine">{todayLabel}</p>
+              <h2 id="today-title" className="mt-1 font-display text-3xl text-ink">Today, for you</h2>
+            </div>
+            <div className="text-right">
+              <p className="font-display text-4xl leading-none text-wine">{daysTogether}</p>
+              <p className="editorial-label mt-1">Days of us</p>
+            </div>
+          </div>
+          <div className="mt-5 border-t border-[#e4dde0] pt-4">
+            <p className="editorial-label">{todayNote.title}</p>
+            <p className="mt-2 font-display text-xl italic leading-relaxed text-ink">{todayNote.body}</p>
+          </div>
+        </div>
+        {polaroidSticker && (
+          <motion.button
+            type="button"
+            whileHover={{ y: -3 }}
+            whileTap={tap}
+            onClick={() => {
+              play('click')
+              if (polaroidMoment) onJumpToMoment?.(polaroidMoment.date)
+            }}
+            className="polaroid-card"
+            aria-label={`Polaroid of the day: ${polaroidSticker.label}. Jump to this moment.`}
+          >
+            <span className="polaroid-frame">
+              <img
+                src={`${import.meta.env.BASE_URL}${polaroidSrc}`}
+                alt={polaroidMoment?.imageAlt || polaroidSticker.label}
+                loading="lazy"
+              />
+            </span>
+            <span className="polaroid-caption">{polaroidSticker.label}</span>
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="text-xs font-semibold text-muted">{polaroidMoment?.date || ''}</span>
+              <span className="editorial-label">Polaroid of the day</span>
+            </span>
+          </motion.button>
+        )}
+      </motion.section>
+
+      <OnThisDay moments={content.history || []} onJump={onJumpToMoment} />
 
       <motion.button
         initial={{ opacity: 0, y: 24 }}

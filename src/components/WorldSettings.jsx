@@ -1,4 +1,4 @@
-import { Cloud, CloudRain, Monitor, Moon, Settings2, Sun } from 'lucide-react'
+import { Clock3, Cloud, CloudRain, Monitor, Moon, Settings2, Snowflake, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import Modal from './Modal'
@@ -37,7 +37,7 @@ export default function WorldSettings({ settings, theme, updateSettings, error }
             <fieldset className="mt-5">
               <legend className="mb-3 text-sm font-semibold">A Seattle sky mood</legend>
               <div className="flex flex-wrap gap-2">
-                {[['sunny', 'Sunny', Sun], ['cloudy', 'Cloudy', Cloud], ['rainy', 'Rainy', CloudRain]].map(([value, label, Icon]) => (
+                {[['auto', 'Follow the day', Clock3], ['sunny', 'Sunny', Sun], ['cloudy', 'Cloudy', Cloud], ['rainy', 'Rainy', CloudRain], ['winter', 'Winter', Snowflake]].map(([value, label, Icon]) => (
                   <button key={value} type="button" className="btn-ghost !px-3" aria-pressed={settings.sky === value} onClick={() => updateSettings({ sky: value })}>
                     <Icon size={16} aria-hidden="true" />{label}
                   </button>
@@ -45,6 +45,7 @@ export default function WorldSettings({ settings, theme, updateSettings, error }
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 An atmosphere you choose for light mode, not a live forecast.
+                “Follow the day” simply reads your clock — morning blush, bright day, dusk wine, starry night.
                 Live weather and location-based clothing notes are not connected. We do not collect your location.
               </p>
             </fieldset>

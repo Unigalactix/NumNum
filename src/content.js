@@ -594,6 +594,13 @@ export const content = {
 
   // Places we've been — x/y are pin positions (percent) on the illustrated
   // story map; `date` links each place to its History of Us moment.
+  historyChapters: [
+    { id: 'prologue', label: 'Prologue', title: 'Before We Met', line: 'Two separate stories, quietly heading toward each other.', from: '0001-01-01' },
+    { id: 'how-we-met', label: 'Chapter One', title: 'How We Met', line: 'A match, a few calls, and then — finally — the same city.', from: '2026-04-03' },
+    { id: 'seattle-summer', label: 'Chapter Two', title: 'Seattle Summer', line: 'First work days, ferry rides, face masks and one very big chess board.', from: '2026-08-01' },
+    { id: 'fall-together', label: 'Chapter Three', title: 'Fall Together', line: 'Driving lessons, lantern light, waterfalls and a bright orange wig.', from: '2026-09-01' },
+    { id: 'november-japan', label: 'Chapter Four', title: 'November, and Japan', line: 'Movies, one brave scooter story, and a journey across the ocean.', from: '2026-11-01' },
+  ],
   places: [
     { name: 'Bainbridge Island', area: 'Across the Sound', x: 7, y: 38, date: 'August 15th, 2026' },
     { name: 'Amazon Spheres & Banana Stand', area: 'Downtown Seattle', x: 30, y: 47, date: 'August 7th, 2026' },

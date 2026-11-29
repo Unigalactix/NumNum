@@ -27,6 +27,28 @@ function momentAnchor(date) {
   return `moment-${date.replace(/[^a-z0-9]+/gi, '-')}`
 }
 
+const MONTH_INDEX = {
+  January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
+  July: 6, August: 7, September: 8, October: 9, November: 10, December: 11,
+}
+
+function momentIso(dateText) {
+  const match = /^([A-Za-z]+) (\d+)(?:st|nd|rd|th).*?(\d{4})$/.exec(dateText.trim())
+  if (!match || !(match[1] in MONTH_INDEX)) return null
+  const month = String(MONTH_INDEX[match[1]] + 1).padStart(2, '0')
+  const day = String(Number(match[2])).padStart(2, '0')
+  return `${match[3]}-${month}-${day}`
+}
+
+function chapterFor(chapters, iso) {
+  if (!iso) return null
+  let current = null
+  for (const chapter of chapters) {
+    if (chapter.from <= iso) current = chapter
+  }
+  return current
+}
+
 export default function HistoryOfUs({ onClose }) {
   const play = useSound()
   const reduceMotion = useReducedMotion()
@@ -37,6 +59,17 @@ export default function HistoryOfUs({ onClose }) {
     moments.find((moment) => moment.countLabel === 'since we matched')?.since ||
     '2026-04-03'
   const daysTogether = daysSince(storyStart)
+  const chapters = content.historyChapters || []
+  const timeline = []
+  let lastChapterId = null
+  moments.forEach((moment, index) => {
+    const chapter = chapterFor(chapters, momentIso(moment.date))
+    if (chapter && chapter.id !== lastChapterId) {
+      timeline.push({ type: 'chapter', chapter })
+      lastChapterId = chapter.id
+    }
+    timeline.push({ type: 'moment', moment, index })
+  })
 
   const jumpToMoment = (date) => {
     play('click')
@@ -142,7 +175,27 @@ export default function HistoryOfUs({ onClose }) {
         <div className="absolute bottom-5 left-[1.15rem] top-5 w-px bg-[#d8ced2] sm:left-1/2 sm:-translate-x-1/2" />
 
         <div className="space-y-6">
-          {moments.map((moment, index) => {
+          {timeline.map((item) => {
+            if (item.type === 'chapter') {
+              const chapter = item.chapter
+              return (
+                <motion.div
+                  key={`chapter-${chapter.id}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.6 }}
+                  transition={reduceMotion ? { duration: 0 } : gentle}
+                  className="relative z-10 py-3 text-center"
+                >
+                  <div className="mx-auto inline-block bg-porcelain px-5">
+                    <p className="editorial-label text-wine">{chapter.label}</p>
+                    <h2 className="mt-1 font-display text-3xl text-ink">{chapter.title}</h2>
+                    <p className="mt-1 text-sm italic leading-relaxed text-muted">{chapter.line}</p>
+                  </div>
+                </motion.div>
+              )
+            }
+            const { moment, index } = item
             const right = index % 2 === 1
             return (
               <motion.article

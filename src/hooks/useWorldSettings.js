@@ -2,6 +2,17 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'numnum-world'
 const DEFAULTS = { theme: 'system', sky: 'cloudy', companion: 'goldie', animate: true }
+const SKY_MOODS = ['sunny', 'cloudy', 'rainy', 'winter', 'auto']
+
+// The automatic sky follows the clock: morning blush, bright day,
+// dusk wine, then a starry night.
+export function skyPhaseFor(date) {
+  const hour = date.getHours()
+  if (hour >= 5 && hour < 9) return 'dawn'
+  if (hour >= 9 && hour < 17) return 'day'
+  if (hour >= 17 && hour < 21) return 'dusk'
+  return 'night'
+}
 
 function loadSettings() {
   try {
@@ -10,7 +21,7 @@ function loadSettings() {
     const saved = JSON.parse(value)
     if (
       !saved || !['system', 'light', 'dark'].includes(saved.theme) ||
-      !['sunny', 'cloudy', 'rainy'].includes(saved.sky) ||
+      !SKY_MOODS.includes(saved.sky) ||
       !['goldie', 'cartoon', 'none'].includes(saved.companion) ||
       typeof saved.animate !== 'boolean'
     ) {
@@ -29,6 +40,17 @@ export function useWorldSettings() {
   const [error, setError] = useState(initial.error)
   const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const theme = settings.theme === 'system' ? (systemDark ? 'dark' : 'light') : settings.theme
+  const [phase, setPhase] = useState(() => skyPhaseFor(new Date()))
+
+  useEffect(() => {
+    if (settings.sky !== 'auto') return undefined
+    const update = () => setPhase(skyPhaseFor(new Date()))
+    update()
+    const timer = setInterval(update, 60000)
+    return () => clearInterval(timer)
+  }, [settings.sky])
+
+  const sky = settings.sky === 'auto' ? phase : settings.sky
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
@@ -39,10 +61,11 @@ export function useWorldSettings() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.documentElement.dataset.sky = settings.sky
+    document.documentElement.dataset.sky = sky
+    document.documentElement.dataset.skyMood = settings.sky
     document.documentElement.dataset.ambientMotion = settings.animate ? 'on' : 'off'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141923' : '#f8f6f4')
-  }, [theme, settings.sky, settings.animate])
+  }, [theme, sky, settings.sky, settings.animate])
 
   function updateSettings(patch) {
     const next = { ...settings, ...patch }
