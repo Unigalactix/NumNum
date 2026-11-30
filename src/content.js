@@ -60,6 +60,7 @@ const PHOTO_STICKER_PAGES = [
       ['japan-sensoji-gate', 'Beneath Senso-ji’s great lantern'],
       ['japan-sensoji-pagoda', 'You and the five-story pagoda'],
       ['japan-chopsticks', 'Our names, carved in Tokyo'],
+      ['japan-sumo-poster', 'You vs. a real sumo wrestler'],
     ],
   },
 ]
@@ -576,7 +577,7 @@ export const content = {
       date: 'November 25th, 2026',
       emoji: '🇯🇵',
       title: 'Your Japan trip',
-      detail: 'Nov 25th to 30th — you in Japan, papa. A pink kimono under the Tokyo Skytree, the thousand torii gates of Fushimi Inari, Kiyomizu-dera in Kyoto, mochi in Nara and dango everywhere. Senso-ji’s great lantern in Asakusa, and chopsticks carved with our names — Rugved under the wave, Neha under Fuji. You lived the postcard. ❤️',
+      detail: 'Nov 25th to 30th — you in Japan, papa. A pink kimono under the Tokyo Skytree, the thousand torii gates of Fushimi Inari, Kiyomizu-dera in Kyoto, mochi in Nara and dango everywhere. Senso-ji’s great lantern in Asakusa, chopsticks carved with our names — Rugved under the wave, Neha under Fuji — and you, in an inflatable suit, taking on a real sumo wrestler. You lived the postcard. ❤️',
       images: [
         { image: 'assets/japan-kimono-skytree-walk.jpg', imageAlt: 'You in a pink kimono walking a Tokyo street with the Skytree behind you' },
         { image: 'assets/japan-kimono-skytree-pose.jpg', imageAlt: 'You in your pink kimono holding your bag, Tokyo Skytree in the distance' },
@@ -594,6 +595,7 @@ export const content = {
         { image: 'assets/japan-calligraphy-scroll.jpg', imageAlt: 'A calligraphy scroll with cherry blossoms and Mt Fuji' },
         { image: 'assets/japan-kyoto-goshuin-art.jpg', imageAlt: 'Kyoto temple art with your name written in Japanese' },
         { image: 'assets/japan-chopsticks.jpg', imageAlt: 'Chopsticks carved with our names in Tokyo — Rugved under the great wave, Neha under Mt Fuji' },
+        { image: 'assets/japan-sumo-poster.jpg', imageAlt: 'You in an inflatable sumo suit, posing with the wrestlers after your bout in Tokyo', video: 'assets/japan-sumo-challenge.mp4' },
       ],
     },
   ],

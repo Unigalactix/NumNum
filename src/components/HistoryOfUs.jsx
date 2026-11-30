@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
+  Play,
 } from 'lucide-react'
 import { content } from '../content'
 import { useSound } from '../hooks/useSound'
@@ -298,6 +299,11 @@ export default function HistoryOfUs({ onClose }) {
                       {photos.length} photos
                     </span>
                   )}
+                  {photos.some((photo) => photo.video) && (
+                    <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white">
+                      <Play size={12} aria-hidden="true" /> Video
+                    </span>
+                  )}
                 </span>
                 <span className="block p-4">
                   <span className="editorial-label text-wine">{moment.date}</span>
@@ -456,6 +462,20 @@ export default function HistoryOfUs({ onClose }) {
               const photos = selectedImage.images || [selectedImage]
               if (photos.length <= 1) {
                 const [photo] = photos
+                if (photo.video) {
+                  return (
+                    <video
+                      key={photo.video}
+                      src={`${import.meta.env.BASE_URL}${photo.video}`}
+                      poster={`${import.meta.env.BASE_URL}${photo.image}`}
+                      controls
+                      autoPlay
+                      playsInline
+                      aria-label={photo.imageAlt || ''}
+                      className="mt-5 max-h-[72vh] w-full rounded-lg bg-black object-contain"
+                    />
+                  )
+                }
                 return (
                   <img
                     key={photo.image}
@@ -476,29 +496,42 @@ export default function HistoryOfUs({ onClose }) {
               return (
                 <div>
                   <div className="relative mt-5 overflow-hidden rounded-lg">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.img
-                        key={photo.image}
-                        src={`${import.meta.env.BASE_URL}${photo.image}`}
-                        alt={photo.imageAlt || ''}
-                        initial={
-                          reduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, x: 48 }
-                        }
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={
-                          reduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, x: -48 }
-                        }
-                        transition={{
-                          duration: reduceMotion ? 0.15 : 0.35,
-                          ease: 'easeOut',
-                        }}
-                        className="max-h-[62vh] w-full rounded-lg object-contain"
+                    {photo.video ? (
+                      <video
+                        key={photo.video}
+                        src={`${import.meta.env.BASE_URL}${photo.video}`}
+                        poster={`${import.meta.env.BASE_URL}${photo.image}`}
+                        controls
+                        autoPlay
+                        playsInline
+                        aria-label={photo.imageAlt || ''}
+                        className="max-h-[62vh] w-full rounded-lg bg-black object-contain"
                       />
-                    </AnimatePresence>
+                    ) : (
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.img
+                          key={photo.image}
+                          src={`${import.meta.env.BASE_URL}${photo.image}`}
+                          alt={photo.imageAlt || ''}
+                          initial={
+                            reduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: 48 }
+                          }
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={
+                            reduceMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, x: -48 }
+                          }
+                          transition={{
+                            duration: reduceMotion ? 0.15 : 0.35,
+                            ease: 'easeOut',
+                          }}
+                          className="max-h-[62vh] w-full rounded-lg object-contain"
+                        />
+                      </AnimatePresence>
+                    )}
                     <button
                       type="button"
                       onClick={() => goTo(activeIndex - 1)}
