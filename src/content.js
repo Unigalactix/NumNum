@@ -598,6 +598,12 @@ export const content = {
         { image: 'assets/japan-sumo-poster.jpg', imageAlt: 'You in an inflatable sumo suit, posing with the wrestlers after your bout in Tokyo', video: 'assets/japan-sumo-challenge.mp4' },
       ],
     },
+    {
+      date: 'November 30th, 2026',
+      emoji: '😂',
+      title: 'You came back to Seattle',
+      detail: 'And just like that, the postcards stopped — ANA 118 touched down at Sea-Tac this afternoon and you were home. Five days of Japan, and the best souvenir is you, back in Seattle. Welcome home, papa. ❤️',
+    },
   ],
 
   // Places we've been — x/y are pin positions (percent) on the illustrated
