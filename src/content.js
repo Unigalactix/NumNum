@@ -604,6 +604,18 @@ export const content = {
       title: 'You came back to Seattle',
       detail: 'And just like that, the postcards stopped — ANA 118 touched down at Sea-Tac this afternoon and you were home. Five days of Japan, and the best souvenir is you, back in Seattle. Welcome home, papa. ❤️',
     },
+    {
+      date: 'December 1st, 2026',
+      emoji: '🎂',
+      title: 'Ashish’s birthday at Saiteja’s',
+      detail: 'We went over to Saiteja’s flat to celebrate Ashish’s birthday a day early — his big day is the 2nd, but the party couldn’t wait. Cake cutting and dinner, all of us together. 🎉',
+    },
+    {
+      date: 'December 2nd, 2026',
+      emoji: '🎤',
+      title: 'Matt Hansen in Tacoma',
+      detail: 'We drove down to Tacoma for the Matt Hansen concert — his songs, live, and you beside me for every one of them. 🎶',
+    },
   ],
 
   // Places we've been — x/y are pin positions (percent) on the illustrated
@@ -614,6 +626,7 @@ export const content = {
     { id: 'seattle-summer', label: 'Chapter Two', title: 'Seattle Summer', line: 'First work days, ferry rides, face masks and one very big chess board.', from: '2026-08-01' },
     { id: 'fall-together', label: 'Chapter Three', title: 'Fall Together', line: 'Driving lessons, lantern light, waterfalls and a bright orange wig.', from: '2026-09-01' },
     { id: 'november-japan', label: 'Chapter Four', title: 'November, and Japan', line: 'Movies, one brave scooter story, and a journey across the ocean.', from: '2026-11-01' },
+    { id: 'december-together', label: 'Chapter Five', title: 'December Together', line: 'She came home, and the year began to glow — birthdays, concerts, and us.', from: '2026-12-01' },
   ],
   places: [
     { name: 'Bainbridge Island', area: 'Across the Sound', lat: 47.62359, lng: -122.51178, date: 'August 15th, 2026' },
