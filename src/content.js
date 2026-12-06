@@ -62,6 +62,7 @@ const PHOTO_STICKER_PAGES = [
       ['japan-chopsticks', 'Our names, carved in Tokyo'],
       ['japan-sumo-poster', 'You vs. a real sumo wrestler'],
       ['tacoma-concert-selfie', 'Blue light, Matt Hansen, us'],
+      ['tacoma-concert-stage', 'Matt Hansen, live on stage'],
       ['tacoma-mcmenamins-coasters', 'Coasters from Tacoma'],
     ],
   },
@@ -619,6 +620,7 @@ export const content = {
       detail: 'We drove down to Tacoma for the Matt Hansen concert — his songs, live, and you beside me for every one of them. And a McMenamins stop, because of course — the coasters came home with us. 🎶',
       images: [
         { image: 'assets/tacoma-concert-selfie.jpg', imageAlt: 'Us at the Matt Hansen concert, washed in blue stage light' },
+        { image: 'assets/tacoma-concert-stage.jpg', imageAlt: 'Matt Hansen on stage with his guitar, seen from the crowd in Tacoma' },
         { image: 'assets/tacoma-mcmenamins-coasters.jpg', imageAlt: 'The McMenamins coasters we kept from our Tacoma night' },
       ],
     },
