@@ -64,6 +64,7 @@ const PHOTO_STICKER_PAGES = [
       ['tacoma-concert-selfie', 'Blue light, Matt Hansen, us'],
       ['tacoma-concert-stage', 'Matt Hansen, live on stage'],
       ['tacoma-mcmenamins-coasters', 'Coasters from Tacoma'],
+      ['dough-dress-selfie', 'The famous dough dress'],
     ],
   },
 ]
@@ -623,6 +624,14 @@ export const content = {
         { image: 'assets/tacoma-concert-stage.jpg', imageAlt: 'Matt Hansen on stage with his guitar, seen from the crowd in Tacoma' },
         { image: 'assets/tacoma-mcmenamins-coasters.jpg', imageAlt: 'The McMenamins coasters we kept from our Tacoma night' },
       ],
+    },
+    {
+      date: 'December 5th, 2026',
+      emoji: '😂',
+      title: 'The dough dress',
+      detail: 'The day your dress looked like a costume made of pisikina godhuma pindi — kneaded wheat dough. I said it out loud, you tried to bite me for it, and this photo is the evidence. 😂',
+      image: 'assets/dough-dress-selfie.jpg',
+      imageAlt: 'You sneaking up behind me for a bite, wearing the famous dough dress',
     },
   ],
 
