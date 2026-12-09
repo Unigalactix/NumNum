@@ -65,6 +65,8 @@ const PHOTO_STICKER_PAGES = [
       ['tacoma-concert-stage', 'Matt Hansen, live on stage'],
       ['tacoma-mcmenamins-coasters', 'Coasters from Tacoma'],
       ['dough-dress-selfie', 'The famous dough dress'],
+      ['south-lake-union-chess', 'Chess at South Lake Union'],
+      ['face-masks-december', 'Face masks in December'],
     ],
   },
 ]
@@ -395,6 +397,9 @@ export const content = {
       emoji: '♟️',
       title: 'We played chess on a big public board',
       detail: 'A playful match in South Lake Union.',
+      image: 'assets/south-lake-union-chess.jpg',
+      imageAlt: 'Rajesh standing among the giant chess pieces in South Lake Union at night, holding the king',
+      imageLabel: 'View chess photo',
     },
     {
       date: 'August 30th, 2026',
@@ -638,6 +643,11 @@ export const content = {
       emoji: '🎡',
       title: 'The momo mix-up',
       detail: 'After a long time, we went for a walk to the waterfront — the Great Wheel, the swing sets, and then the hunger. We went to Fusion Bistro for your favourite chilli momo, but we forgot its name, so we ordered Manchurian momo instead — one chicken, one veg. Hihihi. 😂',
+    },
+    {
+      date: 'December 7th, 2026',
+      image: 'assets/face-masks-december.jpg',
+      imageAlt: 'Rajesh and Neha in sheet face masks, a selfie together',
     },
   ],
 
