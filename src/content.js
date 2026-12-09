@@ -633,6 +633,12 @@ export const content = {
       image: 'assets/dough-dress-selfie.jpg',
       imageAlt: 'You sneaking up behind me for a bite, wearing the famous dough dress',
     },
+    {
+      date: 'December 6th, 2026',
+      emoji: '🎡',
+      title: 'The momo mix-up',
+      detail: 'After a long time, we went for a walk to the waterfront — the Great Wheel, the swing sets, and then the hunger. We went to Fusion Bistro for your favourite chilli momo, but we forgot its name, so we ordered Manchurian momo instead — one chicken, one veg. Hihihi. 😂',
+    },
   ],
 
   // Places we've been — x/y are pin positions (percent) on the illustrated
