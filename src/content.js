@@ -575,6 +575,12 @@ export const content = {
       detail: 'We went to watch Scene, then went shopping after — a slow, happy day out together.',
     },
     {
+      date: 'November 19th, 2026',
+      emoji: '🎮',
+      title: 'The day GTA VI finally released',
+      detail: 'After years of waiting, GTA VI finally launched — and we watched the whole internet lose its mind together. Vice City, at last. 🌴',
+    },
+    {
       date: 'November 21st, 2026',
       emoji: '🛴',
       title: 'The day you fell off a Lime scooter',
