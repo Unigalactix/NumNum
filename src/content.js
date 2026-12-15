@@ -67,6 +67,10 @@ const PHOTO_STICKER_PAGES = [
       ['dough-dress-selfie', 'The famous dough dress'],
       ['south-lake-union-chess', 'Chess at South Lake Union'],
       ['face-masks-december', 'Face masks in December'],
+      ['space-needle-glass-floor', 'On the glass floor'],
+      ['space-needle-view', 'Seattle from above'],
+      ['chihuly-glass-boat', 'The Chihuly glass boat'],
+      ['space-needle-lego', 'A LEGO Space Needle'],
     ],
   },
 ]
@@ -646,8 +650,21 @@ export const content = {
     },
     {
       date: 'December 7th, 2026',
+      emoji: '🧖‍♂️',
       image: 'assets/face-masks-december.jpg',
       imageAlt: 'Rajesh and Neha in sheet face masks, a selfie together',
+    },
+    {
+      date: 'December 12th, 2026',
+      emoji: '🗼',
+      title: 'Space Needle, Chihuly, and a nap',
+      detail: 'The day we went up the Space Needle, wandered through the Chihuly glass garden, and ended with an IMAX movie — where you fell asleep. Hihihi. 😴',
+      images: [
+        { image: 'assets/space-needle-glass-floor.jpg', imageAlt: 'Us grinning up from the Space Needle glass floor' },
+        { image: 'assets/space-needle-view.jpg', imageAlt: 'Seattle spread out below us from the Space Needle' },
+        { image: 'assets/chihuly-glass-boat.jpg', imageAlt: 'You beside the Chihuly glass boat' },
+        { image: 'assets/space-needle-lego.jpg', imageAlt: 'The giant LEGO Space Needle in the lobby' },
+      ],
     },
   ],
 
