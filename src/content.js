@@ -692,6 +692,8 @@ export const content = {
     { name: 'Twin Falls', area: 'North Bend', lat: 47.45303, lng: -121.70525, date: 'October 24th, 2026' },
     { name: 'USC', area: 'Los Angeles — far away', lat: 34.0224, lng: -118.2851, date: 'May 15th, 2026', far: true },
     { name: 'Tokyo Haneda', area: 'Tokyo, Japan — far away', lat: 35.5494, lng: 139.7798, date: 'November 24th, 2026', far: true },
+    { name: 'Seattle Great Wheel', area: 'Waterfront, Seattle', lat: 47.60617, lng: -122.3425, date: 'December 6th, 2026' },
+    { name: 'Space Needle & Chihuly Garden', area: 'Seattle Center', lat: 47.62052, lng: -122.34976, date: 'December 12th, 2026' },
   ],
 
   // Short sweet notes revealed after each mini-game
