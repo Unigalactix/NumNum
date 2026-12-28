@@ -71,6 +71,12 @@ const PHOTO_STICKER_PAGES = [
       ['space-needle-view', 'Seattle from above'],
       ['chihuly-glass-boat', 'The Chihuly glass boat'],
       ['space-needle-lego', 'A LEGO Space Needle'],
+      ['vegas-flight-selfie', 'Flying to Vegas'],
+      ['las-vegas-sign', 'Welcome to Las Vegas'],
+      ['paris-las-vegas-night', 'Christmas lights on the Strip'],
+      ['grand-canyon-skywalk-group', 'On the Skywalk'],
+      ['grand-canyon-selfie', 'Us at the Grand Canyon'],
+      ['flight-home-wing', 'The flight home'],
     ],
   },
 ]
@@ -672,6 +678,38 @@ export const content = {
         { image: 'assets/space-needle-lego.jpg', imageAlt: 'The giant LEGO Space Needle in the lobby' },
       ],
     },
+    {
+      date: 'December 15th, 2026',
+      emoji: '🏠',
+      title: 'I moved into your place',
+      detail: 'The day I moved into your place — my boxes, my things, and me, all officially yours now. Home is wherever you are. ❤️',
+    },
+    {
+      date: 'December 19th, 2026',
+      emoji: '🚗',
+      title: 'The second car, the rest of my things',
+      detail: 'You rented a car a second time so we could bring the rest of my things over from my place. Two trips, one home.',
+    },
+    {
+      date: 'December 24th, 2026',
+      emoji: '🌊',
+      title: 'Back to Snoqualmie Falls',
+      detail: 'We went back to Snoqualmie Falls, this time with your friends — Christmas Eve by the water.',
+    },
+    {
+      date: 'December 25th–27th, 2026',
+      emoji: '🎰',
+      title: 'Vegas, the Grand Canyon, and Christmas',
+      detail: 'Christmas in Las Vegas — your first time gambling, at the Venetian, where you played blackjack for almost two hours. We hopped through most of the Caesars hotels collecting $1 chips, ate at Hashtag India 😁, stood on the Grand Canyon Skywalk, and had dinner in a parking lot before our flight home. Best Christmas ever.',
+      images: [
+        { image: 'assets/vegas-flight-selfie.jpg', imageAlt: 'Us on the flight to Vegas, Christmas morning' },
+        { image: 'assets/las-vegas-sign.jpg', imageAlt: 'The Welcome to Fabulous Las Vegas sign at dusk' },
+        { image: 'assets/paris-las-vegas-night.jpg', imageAlt: 'You on the Strip, the Paris tower lit up for Christmas' },
+        { image: 'assets/grand-canyon-skywalk-group.jpg', imageAlt: 'All of us on the Grand Canyon Skywalk' },
+        { image: 'assets/grand-canyon-selfie.jpg', imageAlt: 'Us at the Grand Canyon rim, squinting into the sun' },
+        { image: 'assets/flight-home-wing.jpg', imageAlt: 'Snowy mountains under our wing on the flight home' },
+      ],
+    },
   ],
 
   // Places we've been — x/y are pin positions (percent) on the illustrated
@@ -700,6 +738,8 @@ export const content = {
     { name: 'Tokyo Haneda', area: 'Tokyo, Japan — far away', lat: 35.5494, lng: 139.7798, date: 'November 24th, 2026', far: true },
     { name: 'Seattle Great Wheel', area: 'Waterfront, Seattle', lat: 47.60617, lng: -122.3425, date: 'December 6th, 2026' },
     { name: 'Space Needle & Chihuly Garden', area: 'Seattle Center', lat: 47.62052, lng: -122.34976, date: 'December 12th, 2026' },
+    { name: 'Las Vegas', area: 'Nevada — far away', lat: 36.08206, lng: -115.17277, date: 'December 25th–27th, 2026', far: true },
+    { name: 'Grand Canyon Skywalk', area: 'Arizona — far away', lat: 36.01203, lng: -113.81105, date: 'December 25th–27th, 2026', far: true },
   ],
 
   // Short sweet notes revealed after each mini-game
